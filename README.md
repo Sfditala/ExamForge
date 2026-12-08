@@ -46,19 +46,25 @@ git clone https://github.com/Sfditala/ExamForge ~/.claude/skills/examforge
 
 ## What you get
 
-One HTML file that works on any device and prints cleanly as a PDF.
+One HTML file that works on any device and prints cleanly as a PDF. It always follows the same shape, so everything connects:
+
+```
+Page:     Course map  →  Exam map  →  Chapters  →  Method guides  →  Flashcards  →  Glossary  →  Cheat sheet  →  Mock exam
+Chapter:  Concept map  →  In brief  →  Topics  →  Common mistakes  →  Practice
+```
 
 | | Section | What it does |
 |---|---|---|
-| 🗺️ | **Exam map** | The exam's question types, their share of marks, the topics they test, and where to prepare for each. High-yield topics flagged. |
-| 📘 | **Concepts** | Every topic in your files: exact definition, plain explanation, example, and the slide or page it came from. |
-| 🧩 | **Sections for your course** | Offered only when your material calls for them: comparison tables, concept maps, problems & fixes, a code lab with output tracing, flashcards, a last-10-minutes sheet. |
-| ✅ | **Self-check** | Hidden-answer questions at the end of every section. |
-| 📝 | **Mock exam** | Same question types, mark split and phrasing as your real exam. Objective questions grade automatically; written and code answers show a model answer and marking points. Score by topic at the end. |
-| 🔗 | **Feedback that teaches** | Every wrong answer explains why, and links back to the section that teaches it. |
-| 📊 | **Coverage map** | Every topic from your files, where it is covered, and which mock questions test it. |
+| 🗺️ | **Course map, first** | The whole course on one screen: how each chapter leads into the next. |
+| 🎯 | **Exam map** | The exam's parts, their marks, the topics they test, and where to prepare for each. High-yield topics flagged. Coverage of every topic. |
+| 🧭 | **Concept map per chapter** | Every chapter opens with a map of its ideas before any detail. |
+| 📘 | **Deep topics** | Definition, why it exists, when to use it, comparison tables, diagrams drawn in your course's notation (ERDs, flows, trees), code with its real output, worked scenarios. Each fact with its slide or page. |
+| ⚠️ | **Common mistakes** | The traps students fall into, per chapter. |
+| ✅ | **Practice, last in every chapter** | 8 to 15 instant-check questions with explanations and a live score. |
+| 🛠️ | **Method guides, glossary, cheat sheet** | Step-by-step methods for the problems your exam asks, a glossary built automatically from every definition, and a night-before sheet. |
+| 📝 | **Mock exam, last** | Same parts, question types and mark split as your real exam. Objective questions grade automatically; written and code answers show a model answer and marking points. Score by topic and a "review these" list linking back to the right topic. |
 
-Plus: search across the whole review, "open all answers", mobile layout, right-to-left Arabic with English terms kept intact, and a printable answer key.
+Plus: progress you can tick per chapter, search across the whole review, mobile layout, right-to-left Arabic with English terms kept intact, and a printable answer key.
 
 ## How it works
 
@@ -87,15 +93,18 @@ flowchart LR
 
 ## Screenshots
 
-> From the [demo page](examples/demo_ar.html): sample data, Arabic. Download it and open it in a browser to try the mock exam.
+> From the [demo page](examples/demo.html): a Database midterm with sample data, English with short Arabic notes. Download it and open it in a browser to try the mock exam.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/review.png" alt="Review page: header, navigation and exam map"><br><sub><b>Exam map</b>: question types, weights and where to prepare</sub></td>
-    <td width="50%"><img src="docs/concepts.png" alt="Problem and fix card, formulas and code lab"><br><sub><b>Problems & fixes, formulas, code lab</b>, each with its source</sub></td>
+    <td width="50%"><img src="docs/review.png" alt="Review page: header, ERD legend and course map"><br><sub><b>Course map first</b>: the notation and the whole scope</sub></td>
+    <td width="50%"><img src="docs/concepts.png" alt="Topic with definition, formula and ERD drawn in course notation"><br><sub><b>Deep topics</b>: diagrams drawn in your course notation, with sources</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/practice.png" alt="Chapter practice with instant check and live score"><br><sub><b>Practice, last in every chapter</b>: instant check and a live score</sub></td>
     <td width="50%"><img src="docs/mock-feedback.png" alt="Graded mock exam question with explanation and link to review"><br><sub><b>Mock exam feedback</b>: why, and where to review</sub></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/mock-score.png" alt="Mock exam score broken down by topic"><br><sub><b>Score by topic</b>: see exactly what to revisit</sub></td>
   </tr>
 </table>
@@ -116,7 +125,7 @@ ExamForge/
 │   ├── components.md                Every page component and the JSON formats
 │   └── quality-checklist.md         The quality gate run before delivery
 ├── examples/
-│   └── demo_ar.html                 A full sample page (demo data)
+│   └── demo.html                    A full sample page (demo data)
 ├── docs/                            README images
 ├── PROMPT.md                        Prompt version for other assistants
 └── ExamForge.zip                    The skill, packaged for upload to Claude
@@ -126,12 +135,13 @@ ExamForge/
 
 - The review is only as complete as the files you give it.
 - It is a study tool, not a substitute for attending class or doing the work yourself.
-- Diagrams that use Mermaid load it from a CDN, so they need an internet connection.
+- Diagrams are drawn by the page itself, so it works offline; only the web fonts need a connection.
 
 ## بالعربي
 
 **ExamForge** هي Skill لـ Claude بتحوّل ملفات الشابتر اللي عندك، مع نموذج امتحان إذا موجود، لصفحة مراجعة وحدة جاهزة للامتحان، ومعها امتحان تجريبي بنفس نمط امتحانك الحقيقي وبيصحّح حاله.
 
+- **كل صفحة بتبدأ بخريطة المادة، وكل شابتر بيبدأ بخريطة مفاهيم** وبعدها الشرح والأخطاء الشائعة، وآخر إشي أسئلة تدريب، والامتحان التجريبي بآخر الصفحة.
 - **بتقرأ كل ملفاتك أول**، وبعدها بتسألك من 2 لـ 4 جولات أسئلة على قياس مادتك.
 - **كل معلومة معها مصدرها** (الملف + رقم السلايد أو الصفحة)، وما بتخترع إشي مش موجود بملفاتك.
 - **الامتحان التجريبي** بيصحّح تلقائياً، وكل إجابة غلط معها شرح ورابط للقسم اللي بيشرحها.

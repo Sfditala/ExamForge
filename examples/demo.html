@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Midterm Review · ExamForge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pick ONE accent per course (components.md → "Accent"): emerald #0A7D55 · crimson #A3122B · teal #0E7490 · amber #B45309 · slate #334155 */
+:root{
+  --accent:#0A7D55; --accent-ink:color-mix(in srgb,var(--accent) 78%,#000); --accent-soft:color-mix(in srgb,var(--accent) 9%,#fff); --accent-line:color-mix(in srgb,var(--accent) 28%,#fff);
+  --bg:#F5F4F1; --surface:#fff; --surface-2:#FAF9F7; --ink:#15151A; --ink-2:#44434C; --muted:#7D7B84; --line:#E5E2DD; --line-2:#D4D0CA;
+  --good:#16865A; --good-soft:#E4F4EC; --warn:#A86200; --warn-soft:#FFF3DD; --bad:#C42B42; --bad-soft:#FDE9EC; --hl:#B3122E; --hl-soft:#FCE8EC;
+  --code-bg:#121417; --code-ink:#E9ECEF;
+  --r:16px; --shadow:0 1px 2px rgba(20,20,30,.04),0 6px 20px rgba(20,20,30,.05);
+  --font:"Manrope","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-ar:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --w:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-family:var(--font-ar);font-weight:400;font-size:17px;line-height:1.85}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.25;margin:0;letter-spacing:-.015em}
+html[dir=rtl] :is(h1,h2,h3,h4){letter-spacing:0}
+p{margin:0 0 10px}
+ul,ol{margin:6px 0 12px;padding-inline-start:22px}
+li{margin:3px 0}
+code,kbd,pre,.mono{font-family:var(--mono)}
+:not(pre)>code{background:#EEECE8;border-radius:6px;padding:.1em .4em;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.hidden{display:none !important}
+mark.hit{background:#FFE58A;color:inherit;border-radius:3px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:60px;max-width:1240px;position:relative}
+.topbar .t{font-weight:800;font-size:14px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.pills{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.pills::-webkit-scrollbar{display:none}
+.pills a{white-space:nowrap;font-size:13px;font-weight:700;color:var(--ink-2);padding:7px 11px;border-radius:999px;text-decoration:none}
+.pills a:hover{background:var(--surface-2)}
+.pills a.on{background:var(--accent);color:#fff}
+.pills a.done::after{content:" ✓";color:var(--good)}
+.pills a.on.done::after{color:#fff}
+.prog{font:700 12px var(--mono);color:var(--muted);white-space:nowrap;direction:ltr}
+.search{font:inherit;font-size:13.5px;width:170px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);outline:none;transition:width .15s}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);width:220px}
+.search-info{position:absolute;top:60px;inset-inline-end:28px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:0 0 8px 8px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--accent);color:#fff;padding:56px 0 44px}
+.hero .kicker{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.035em;margin:10px 0 14px}
+.hero .lead{max-width:700px;font-size:1.08em;opacity:.93;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips a,.chips span{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none}
+.chips span{background:rgba(255,255,255,.16);color:#fff}
+.hero .panel{background:#fff;color:var(--ink);border-radius:var(--r);padding:22px 24px;margin-top:22px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+
+/* ---------- course map (always first) ---------- */
+.course-map h3{font-size:16px;font-weight:800;color:var(--accent-ink);margin-bottom:14px}
+.cflow{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:28px;overflow-x:auto}
+.cflow li{position:relative;margin:0}
+.cflow li>a,.cflow li>div{display:block;height:100%;background:var(--surface-2);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.cflow li>a:hover{background:var(--accent-soft)}
+.cflow b{display:block;font-weight:800;margin-bottom:4px}
+.cflow small{display:block;color:var(--ink-2);font-size:13.5px;line-height:1.5}
+.cflow li.hl>a,.cflow li.hl>div{border-top-color:var(--hl)}
+.cflow li+li::before{content:"→";position:absolute;inset-inline-start:-21px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800}
+html[dir=rtl] .cflow li+li::before{content:"←"}
+.links{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line-2);display:flex;flex-direction:column;gap:6px}
+.rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.rel .verb{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--surface)}
+
+/* ---------- bands & chapter head ---------- */
+main{padding:0 0 40px}
+.band{padding:46px 0;border-bottom:1px solid var(--line)}
+.band.alt{background:var(--surface)}
+.chhead{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-bottom:24px}
+.chno{grid-row:span 2;min-width:56px;height:56px;padding:0 10px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 21px var(--font);direction:ltr}
+.chhead h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.chhead .src{color:var(--muted);font-size:13.5px;margin:0}
+
+/* concept map: first block of every chapter */
+.cmap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+.alt .cmap{background:var(--surface-2)}
+.cmap h4{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:12px}
+html[dir=rtl] .cmap h4{letter-spacing:0;font-family:var(--font-ar);font-size:14px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 30px}
+.flow li{position:relative;flex:1 1 160px;max-width:260px;margin:0;background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink-2);line-height:1.5}
+.alt .flow li{background:#fff}
+.flow li>b,.flow li>a{display:block;color:var(--ink);font-weight:800;font-size:15px;margin-bottom:2px}
+.flow li.hl{border-color:var(--hl);box-shadow:inset 0 3px 0 var(--hl)}
+.flow li+li::before{content:"→";position:absolute;inset-inline-start:-22px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800}
+html[dir=rtl] .flow li+li::before{content:"←"}
+
+.brief{border-inline-start:4px solid var(--ink);padding-inline-start:18px;margin:0 0 28px;font-size:1.04em}
+
+/* topics */
+.topic{margin:0 0 32px}
+.topic>h3{font-size:21px;font-weight:800;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.topic>h3 .n{font:700 14px var(--mono);color:var(--accent);direction:ltr}
+.topic h4{font-size:16px;font-weight:800;margin:16px 0 8px}
+.tag-hy{font:700 10.5px var(--mono);letter-spacing:.06em;color:#fff;background:var(--hl);border-radius:6px;padding:3px 7px;align-self:center}
+.s{font:600 11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;background:var(--surface);align-self:center}
+.def{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:12px 16px;margin:10px 0 12px}
+.def>b:first-child{color:var(--accent-ink)}
+.why,.when{display:grid;grid-template-columns:52px 1fr;gap:8px;margin:8px 0}
+.why::before,.when::before{font:700 11px var(--mono);letter-spacing:.08em;color:var(--muted);padding-top:4px}
+.why::before{content:"WHY"} .when::before{content:"WHEN"}
+html[lang=ar] .why::before{content:"ليش";font-family:var(--font-ar);font-size:13px;letter-spacing:0}
+html[lang=ar] .when::before{content:"متى";font-family:var(--font-ar);font-size:13px;letter-spacing:0}
+.ar{direction:rtl;text-align:right;font-family:var(--font-ar);font-weight:500;color:#33413B;background:color-mix(in srgb,var(--accent) 6%,#fff);border-right:3px solid var(--accent);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:15.5px;line-height:1.85}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.grid2>*{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:12px 0;box-shadow:var(--shadow)}
+.alt .card{background:var(--surface-2)}
+.card h4{margin:0 0 8px}
+.scenario{border-inline-start:4px solid var(--accent)}
+.scenario>p:first-of-type{font-style:italic}
+.formula{display:block;text-align:center;font:600 17px var(--mono);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;direction:ltr;overflow-x:auto}
+.steps{counter-reset:s;list-style:none;padding:0 !important}
+.steps>li{counter-increment:s;position:relative;padding-inline-start:40px;margin:10px 0 !important}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:800 13px/28px var(--mono);text-align:center}
+.cap{color:var(--muted);font-size:13.5px;text-align:center;margin:8px 0 0}
+
+/* callouts */
+.callout{border-radius:12px;padding:12px 16px;margin:12px 0;border:1px solid}
+.callout.tip{background:var(--good-soft);border-color:#BFE3CF}
+.callout.trap{background:var(--warn-soft);border-color:#F0D9A8}
+.callout.missing{background:var(--bad-soft);border-color:#F3C3CB}
+.callout.outside{background:#EEF2F7;border-color:#CCD6E2}
+.callout>b:first-child{margin-inline-end:6px}
+.warn{background:var(--warn-soft);border:1px solid #F0D9A8;border-radius:var(--r);padding:16px 20px;margin:24px 0}
+.warn h4{margin:0 0 8px;color:#7A4600}
+.warn ul{margin-bottom:0}
+
+/* tables */
+.scroll{overflow-x:auto;margin:12px 0;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.95em;background:var(--surface)}
+th,td{padding:10px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:#fff;font-weight:700;font-size:.9em}
+table.cmp tbody td:first-child{font-weight:800;background:var(--surface-2);width:20%}
+.pct{font:700 13px var(--mono);direction:ltr;unicode-bidi:isolate}
+
+/* code + real output */
+pre{margin:12px 0;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6;direction:ltr;text-align:left}
+pre .k{color:#7EE2B8;font-weight:600} pre .f{color:#9FD3FF} pre .s{color:#F7D794;border:0;background:none;padding:0;font:inherit} pre .n{color:#FFB38A} pre .c{color:#7C8591;font-style:italic}
+.run{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.run>pre{margin:0;border-radius:0}
+.run .out{overflow-x:auto}
+.run .out table{font:13px var(--mono);direction:ltr}
+.run .out thead th{background:var(--surface-2);color:var(--ink);border-bottom:2px solid var(--accent)}
+.run .out td{padding:6px 14px;white-space:nowrap}
+.run .out pre{margin:0;border-radius:0;background:#0B0D10;color:#9BE7C0}
+.run .rows{font-size:12.5px;color:var(--muted);padding:8px 14px;margin:0;border-top:1px solid var(--line);direction:ltr;text-align:left}
+.nul{color:var(--muted)}
+table.trace{direction:ltr;font-family:var(--mono);font-size:13px}
+
+/* diagrams */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.svgwrap{overflow-x:auto;direction:ltr}
+.svgwrap svg{display:block;margin:0 auto;width:100%;height:auto}
+.erd .ent{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.erd .sub{fill:var(--surface-2);stroke:var(--ink);stroke-width:1.2}
+.erd .nm{font:800 13.5px var(--font);fill:var(--ink)}
+.erd .at{font:500 12.5px var(--font);fill:var(--ink)}
+.erd .rl{stroke:var(--ink);stroke-width:1.6;fill:none}
+.erd .rl.dash{stroke-dasharray:7 5}
+.erd .rn{font:italic 500 12px var(--font);fill:var(--accent-ink)}
+.erdish{font-size:14.5px;margin:12px 0 0}
+.mk{fill:var(--hl)} .mkt{font:800 11px var(--font);fill:#fff}
+.dg .node{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.dg .node.key{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.dg .node.muted{fill:var(--surface-2);stroke:var(--line-2)}
+.dg .node.hl{fill:var(--hl-soft);stroke:var(--hl)}
+.dg .lbl{font:800 13px var(--font);fill:var(--ink)}
+.dg .sublbl{font:500 11.5px var(--font);fill:var(--ink-2)}
+.dg .edge{stroke:var(--ink-2);stroke-width:1.5;fill:none}
+.dg .edge.dash{stroke-dasharray:6 5}
+.dg .elbl{font:600 11.5px var(--font);fill:var(--accent-ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.legend-fig{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.legend-fig .fig{margin:0;border:0;box-shadow:none;padding:0}
+.legend-fig ol{list-style:none;padding:0;margin:0;counter-reset:m}
+.legend-fig li{counter-increment:m;position:relative;padding-inline-start:36px;margin:9px 0;font-size:14.5px}
+.legend-fig li::before{content:counter(m);position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--hl);color:#fff;font:800 12px/24px var(--font);text-align:center}
+
+/* practice: last block of every chapter */
+.prac{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:30px}
+.alt .prac{background:color-mix(in srgb,var(--accent) 4%,#fff)}
+.prac-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.prac-head h3{font-size:20px;font-weight:800;margin-inline-end:auto}
+.prac-score{font:700 13px var(--mono);color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;direction:ltr}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.qt{font-weight:700;margin:0 0 10px}
+.tag{display:inline-block;font:700 10.5px var(--mono);letter-spacing:.04em;color:var(--hl);background:var(--hl-soft);border-radius:6px;padding:2px 7px;margin-inline-end:8px;vertical-align:1px}
+.opts{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.q.tf .opts{grid-template-columns:1fr 1fr}
+.opts li{margin:0;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;background:var(--surface-2);transition:.12s}
+.opts li:hover,.opts li:focus{border-color:var(--ink-2);outline:none}
+.q.done .opts li{cursor:default}
+.opts li.right{background:var(--good-soft);border-color:var(--good);font-weight:700}
+.opts li.wrong{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through}
+.q .ex{display:none;margin:10px 0 0;font-size:14.5px;color:var(--ink-2);border-top:1px dashed var(--line-2);padding-top:10px}
+.q.done .ex{display:block}
+details.ans{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.ans>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-inline-end:8px;color:var(--accent);display:inline-block;transition:.15s}
+html[dir=rtl] details.ans>summary::before{content:"◂"}
+details.ans[open]>summary::before{transform:rotate(90deg)}
+html[dir=rtl] details.ans[open]>summary::before{transform:rotate(-90deg)}
+details.ans>:not(summary){margin-inline:16px}
+details.ans>:last-child{margin-bottom:14px}
+.done-tick{display:inline-flex;gap:10px;align-items:center;margin-top:18px;font-weight:700;cursor:pointer;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:10px 16px}
+.done-tick input{width:18px;height:18px;accent-color:var(--good)}
+
+/* glossary */
+.gl-tools input{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);margin-bottom:14px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:0}
+.gl>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gl dt{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.gl dt a{font:600 11px var(--mono);color:var(--muted);white-space:nowrap}
+.gl dd{margin:4px 0 0;font-size:14.5px;color:var(--ink-2)}
+
+/* cheat sheet */
+.cheat{columns:2 320px;column-gap:28px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:22px 24px}
+.cheat>div{break-inside:avoid;margin-bottom:16px}
+.cheat h4{font:800 13px var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 6px}
+html[dir=rtl] .cheat h4{letter-spacing:0;font-size:14px}
+.cheat ul{margin:0;padding-inline-start:18px;font-size:14.5px}
+
+/* flashcards (optional) */
+.fc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.fc-bar .count{margin-inline-start:auto;font:600 13px var(--mono);color:var(--muted)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fc{perspective:1000px;height:160px;cursor:pointer;border:0;padding:0;background:none;font:inherit}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;border:1px solid var(--line);text-align:center;overflow:auto}
+.fc-front{background:var(--surface);font-weight:800}
+.fc-back{background:var(--accent);color:#fff;transform:rotateY(180deg);font-size:.92em}
+
+/* bars */
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+/* buttons */
+.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* mock exam */
+.mock-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.mock-meta span{font-size:13px;font-weight:700;background:var(--ink);color:#fff;padding:6px 12px;border-radius:999px}
+.part{margin:28px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.part h3{font-size:19px;font-weight:800}
+.part span{font:700 13px var(--mono);color:var(--muted);direction:ltr}
+.mq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.mq-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mq-num{font:800 13px var(--mono);color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.mq-meta{font:600 12px var(--mono);color:var(--muted);direction:ltr}
+.mq .opt{display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;margin:7px 0;background:var(--surface-2)}
+.mq .opt input{margin-top:5px;accent-color:var(--ink)}
+.mq .opt.sel{border-color:var(--ink)}
+.mq .opt.right{border-color:var(--good);background:var(--good-soft)}
+.mq .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mq textarea{width:100%;min-height:110px;font:14px/1.6 var(--font);padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;resize:vertical;margin-top:8px;background:var(--surface-2);color:var(--ink)}
+.mq textarea.code{font-family:var(--mono);direction:ltr;text-align:left;min-height:140px}
+.verdict{display:none;margin-top:12px;padding:12px 16px;border-radius:12px;border:1px solid}
+.graded .verdict{display:block}
+.verdict.ok{background:var(--good-soft);border-color:#BFE3CF}
+.verdict.no{background:var(--bad-soft);border-color:#F3C3CB}
+.verdict.self{background:var(--surface-2);border-color:var(--line-2)}
+.verdict h4{font-size:14.5px;margin:0 0 6px}
+.selfmark{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.selfmark .btn{padding:6px 12px;font-size:13px}
+.mock-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{display:none;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:22px;margin:18px 0}
+.result.show{display:block}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font:800 46px/1 var(--font);direction:ltr;unicode-bidi:isolate}
+.score .pctl{font:700 18px var(--mono);color:var(--muted)}
+.pending{color:var(--warn);font-weight:700;margin-top:6px}
+
+footer.sig{max-width:var(--w);margin:0 auto;padding:28px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.sig .mono{direction:ltr;unicode-bidi:isolate}
+.print-only{display:none}
+
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .topbar .t,.prog{display:none}
+  .search{width:110px}
+  .grid2,.legend-fig{grid-template-columns:1fr}
+  .band{padding:32px 0}
+  .hero{padding:40px 0 32px}
+}
+@media print{
+  @page{margin:13mm 11mm}
+  body{background:#fff;font-size:10.5pt}
+  .topbar,.btn,.mock-actions,.selfmark,.gl-tools,.fc-bar,.done-tick,.no-print{display:none !important}
+  .hero{background:#fff;color:#000;border-bottom:3px solid var(--accent);padding:18px 0}
+  .hero .chips span,.hero .chips a{border:1px solid #999;background:#fff;color:#000}
+  .hero .panel{box-shadow:none;border:1px solid #ccc}
+  .band{padding:18px 0;background:#fff !important}
+  .band.break{break-before:page}
+  .card,.fig,.q,.mq,.cmap,.run,.def,.warn,.scroll,details.ans,.gl>div,.cheat>div{break-inside:avoid;box-shadow:none}
+  .topic>h3,.topic h4,.chhead,.part,.prac-head{break-after:avoid}
+  details.ans>*{display:block}
+  .q .ex{display:block}
+  pre{white-space:pre-wrap;background:#f5f5f5;color:#000;border:1px solid #ccc}
+  pre *{color:#000 !important}
+  .fc{height:auto}.fc-in{transform:none !important}.fc-face{position:relative;transform:none !important;backface-visibility:visible}.fc-back{background:#fff;color:#000}
+  .print-only{display:block}
+  .result:not(.show){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR: section pills, progress and search are built automatically ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="t">DB Midterm</span>
+    <nav class="pills" id="pills" aria-label="Contents"></nav>
+    <span class="prog" id="prog"></span>
+    <input class="search" id="search" type="search" aria-label="Search">
+    <div class="search-info hidden" id="search-info"></div>
+  </div>
+</div>
+
+<!-- ============ HERO + COURSE MAP (always first) ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">ExamForge · Midterm · Demo, sample data</span>
+    <h1>Database Midterm Review</h1>
+    <p class="lead">Relationships in ERDs and the basics of SQL SELECT, in one reference: definitions, why and when, ERDs drawn in course notation, SQL with real output, common mistakes, practice after every chapter and a full mock exam.</p>
+    <div class="chips">
+      <a href="#exam-map">Exam map</a><a href="#method-1">Scenario to ERD</a><a href="#glossary">Glossary</a><a href="#cheat">Cheat sheet</a><a href="#mock">Mock exam</a>
+      <span>2 chapters · 11 topics</span><span>Demo · sample data</span>
+    </div>
+
+    <div class="panel legend-fig">
+      <div class="erd fig"><script type="application/json">
+      {"w":560,"h":175,"noErdish":true,"ents":[
+       {"id":"E","name":"EMPLOYEE","x":20,"y":30,"w":180,"attrs":[["#","ID"],["*","Last Name"],["*","Salary"],["o","Commission"]]},
+       {"id":"D","name":"DEPARTMENT","x":370,"y":40,"w":180,"attrs":[["#","ID"],["*","Name"]]}],
+       "rels":[{"a":"E","b":"D","ma":true,"mb":false,"ca":true,"cb":false,"na":"work in","nb":"have"}],
+       "marks":[[1,110,20],[2,12,66],[3,12,85],[4,12,123],[5,262,72],[6,328,72],[7,214,85],[8,360,52]]}
+      </script></div>
+      <ol>
+        <li><b>Softbox</b> = entity. Singular, CAPITALS.</li>
+        <li><b>#</b> = unique identifier (UID).</li>
+        <li><b>*</b> = mandatory attribute.</li>
+        <li><b>o</b> = optional attribute.</li>
+        <li><b>Solid half</b> = must be.</li>
+        <li><b>Dashed half</b> = may be.</li>
+        <li><b>Crow's foot</b> = one or more.</li>
+        <li><b>Single toe</b> = one and only one.</li>
+      </ol>
+    </div>
+
+    <div class="panel course-map" id="course-map">
+      <h3>The whole scope in one map: from a business rule to a query</h3>
+      <ol class="cflow">
+        <li><a href="#ch1"><b>Business rules</b><small>Ch 1. What must be true: "each employee works in one department".</small></a></li>
+        <li class="hl"><a href="#c1-2"><b>Relationships on the ERD</b><small>Ch 1. Optionality and cardinality, drawn and read as ERDish.</small></a></li>
+        <li><a href="#ch2"><b>Tables</b><small>Ch 2. The ERD becomes tables you can query.</small></a></li>
+        <li class="hl"><a href="#c2-3"><b>SELECT … WHERE</b><small>Ch 2. Columns (projection) and rows (selection).</small></a></li>
+      </ol>
+      <div class="links">
+        <div class="rel"><a href="#c1-4">Optional relationship</a><span class="verb">shows up in SQL as</span><a href="#c2-4">NULL values</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="band" id="exam-map" data-short="Exam map">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">★</span><h2>Exam map</h2><p class="src">From the sample midterm: 4 parts, 40 marks, 90 minutes</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Part</th><th>Marks</th><th>What it tests</th><th>Prepare with</th></tr></thead>
+      <tbody>
+        <tr><td>1. Choose the correct answer</td><td><span class="pct">10</span></td><td>Notation, optionality vs cardinality, SQL operators</td><td><a href="#c1-2">1.2</a> · <a href="#c2-3">2.3</a></td></tr>
+        <tr><td>2. True or false</td><td><span class="pct">5</span></td><td>NULL rules, ERD conventions</td><td><a href="#c2-4">2.4</a> · <a href="#c1-3">1.3</a></td></tr>
+        <tr><td>3. Write the query</td><td><span class="pct">10</span></td><td>SELECT with WHERE, BETWEEN, IN, LIKE</td><td><a href="#c2-3">2.3</a></td></tr>
+        <tr><td>4. Draw the ERD</td><td><span class="pct">15</span></td><td>A scenario → entities, relationships, ERDish</td><td><a href="#method-1">Scenario to ERD</a></td></tr>
+      </tbody>
+    </table></div>
+    <details class="ans"><summary>Coverage: 11 of 11 topics from your files</summary>
+      <div class="scroll"><table><thead><tr><th>Topic</th><th>Source</th><th>Taught in</th><th>Tested by</th></tr></thead><tbody>
+        <tr><td>Relationship</td><td><span class="s">DD 3-1</span></td><td><a href="#c1-1">1.1</a></td><td>P1.1, M1</td></tr>
+        <tr><td>Optionality, cardinality</td><td><span class="s">DD 3-1</span></td><td><a href="#c1-2">1.2</a></td><td>P1.2, P1.3, M2, M3</td></tr>
+        <tr><td>Drawing conventions</td><td><span class="s">DD 3-2</span></td><td><a href="#c1-3">1.3</a></td><td>P1.4, M6</td></tr>
+        <tr><td>ERDish</td><td><span class="s">DD 3-3</span></td><td><a href="#c1-4">1.4</a></td><td>P1.5, P1.8, M9</td></tr>
+        <tr><td>Recursive relationships</td><td><span class="s">DD 3-3</span></td><td><a href="#c1-5">1.5</a></td><td>P1.6</td></tr>
+        <tr><td>SELECT, projection, selection</td><td><span class="s">SQL 1-1</span></td><td><a href="#c2-1">2.1</a></td><td>P2.1, M4</td></tr>
+        <tr><td>Arithmetic and precedence</td><td><span class="s">SQL 1-2</span></td><td><a href="#c2-2">2.2</a></td><td>P2.2, M5</td></tr>
+        <tr><td>WHERE operators</td><td><span class="s">SQL 2-1</span></td><td><a href="#c2-3">2.3</a></td><td>P2.3, P2.4, M8</td></tr>
+        <tr><td>NULL</td><td><span class="s">SQL 1-2</span></td><td><a href="#c2-4">2.4</a></td><td>P2.5, M7</td></tr>
+        <tr><td>Column alias</td><td><span class="s">SQL 1-3</span></td><td><a href="#c2-2">2.2</a></td><td>P2.6</td></tr>
+        <tr><td>Scenario to ERD</td><td><span class="s">DD 3-3</span></td><td><a href="#method-1">Method</a></td><td>M10</td></tr>
+      </tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="band alt" id="ch1" data-short="1 Relationships">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">1</span><h2>Relationships and ERD Conventions</h2><p class="src">DD 3-1 Identifying relationships · DD 3-2 ER conventions · DD 3-3 Speaking ERDish</p></div>
+
+    <div class="cmap"><h4>Concept map</h4><ol class="flow">
+      <li><a href="#c1-1">Relationship</a>A two-way, named link between entities.</li>
+      <li class="hl"><a href="#c1-2">Optionality + cardinality</a>Must or may? One or many?</li>
+      <li><a href="#c1-3">Drawing conventions</a>Solid, dashed, toe, crow's foot.</li>
+      <li class="hl"><a href="#c1-4">ERDish</a>Read each side as one sentence.</li>
+      <li><a href="#c1-5">Recursive</a>An entity related to itself.</li>
+    </ol></div>
+
+    <p class="brief">A relationship says how two things in the business are connected, and it always answers two questions from each side: <b>must</b> it exist, and <b>how many</b>? The ERD draws those answers with line styles and line ends; ERDish reads them back as sentences. Learn to read one end at a time and every ERD question becomes mechanical.</p>
+
+    <article class="topic" id="c1-1">
+      <h3><span class="n">1.1</span>What is a relationship?<span class="s">DD 3-1 · s4</span></h3>
+      <div class="def"><b>Relationship</b>: a bidirectional, significant association between two entities, or between an entity and itself.</div>
+      <div class="grid2"><ul><li>Represents something significant to the business</li><li>Exists only between entities</li><li>Is bidirectional</li></ul><ul><li>Is named at both ends, in lowercase</li><li>Has <b>optionality</b></li><li>Has <b>cardinality</b></li></ul></div>
+      <p class="why">Business rules are mostly about how things connect ("each order is placed by one customer"); relationships are where those rules live on the diagram.</p>
+    </article>
+
+    <article class="topic" id="c1-2">
+      <h3><span class="n">1.2</span>Optionality and cardinality <span class="tag-hy">HIGH-YIELD</span><span class="s">DD 3-1 · s6</span></h3>
+      <div class="def"><b>Optionality</b>: whether a relationship must exist (mandatory) or may not (optional).</div>
+      <div class="def"><b>Cardinality</b>: how many instances one entity can be related to: one and only one, or one or more.</div>
+      <div class="scroll"><table class="cmp"><thead><tr><th></th><th>Optionality</th><th>Cardinality</th></tr></thead><tbody>
+        <tr><td>Question</td><td>Must it exist? "Must every employee have a department?"</td><td>How many? "How many departments can one employee work in?"</td></tr>
+        <tr><td>Values</td><td><b>must be</b> (mandatory) / <b>may be</b> (optional)</td><td><b>one and only one</b> / <b>one or more</b></td></tr>
+        <tr><td>Drawn as</td><td>Solid half / dashed half</td><td>Single toe / crow's foot</td></tr>
+        <tr><td>Read from</td><td>The half next to the entity you start from</td><td>The end at the other entity</td></tr>
+        <tr><td>Means</td><td>The minimum: zero or at least one</td><td>The maximum: one or many, never a number like 5</td></tr>
+      </tbody></table></div>
+      <p class="ar" dir="rtl" lang="ar">الـ optionality بتسأل "لازم ولا ممكن؟" والـ cardinality بتسأل "قديش؟ واحد ولا أكثر؟". الـ cardinality ما بتعطي رقم محدد، بس مفرد أو جمع.</p>
+    </article>
+
+    <article class="topic" id="c1-3">
+      <h3><span class="n">1.3</span>ER drawing conventions<span class="s">DD 3-2 · s3</span></h3>
+      <div class="scroll"><table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>Softbox</td><td>Entity: singular name, all CAPITALS</td></tr>
+        <tr><td># / * / o</td><td>UID / mandatory attribute / optional attribute</td></tr>
+        <tr><td>Solid / dashed half</td><td>must be / may be</td></tr>
+        <tr><td>Single toe / crow's foot</td><td>one and only one / one or more</td></tr>
+      </tbody></table></div>
+      <p class="when">Each half of a line belongs to the entity it touches: the <b>style</b> near A gives A's optionality; the <b>end</b> at B tells how many B's each A has.</p>
+    </article>
+
+    <article class="topic" id="c1-4">
+      <h3><span class="n">1.4</span>Speaking ERDish <span class="tag-hy">HIGH-YIELD</span><span class="s">DD 3-3 · s5</span></h3>
+      <div class="def"><b>ERDish</b>: the vocabulary used to communicate the business rules on an ERD, read once from each side of a relationship.</div>
+      <span class="formula">EACH  A  {MUST BE | MAY BE}  name  {ONE AND ONLY ONE | ONE OR MORE}  B</span>
+      <div class="erd fig"><script type="application/json">
+      {"w":760,"h":150,"ents":[
+       {"id":"C","name":"CUSTOMER","x":30,"y":30,"w":190,"attrs":[["#","ID"],["*","Name"]]},
+       {"id":"O","name":"ORDER","x":540,"y":30,"w":190,"attrs":[["#","Order No"],["*","Date"]]}],
+       "rels":[{"a":"C","b":"O","ma":false,"mb":true,"ca":false,"cb":true,"na":"place","nb":"be placed by"}]}
+      </script><p class="cap">Dashed at CUSTOMER (may), solid at ORDER (must), crow's foot at ORDER (many). The ERDish under the diagram is generated from the drawing.</p></div>
+      <p class="ar" dir="rtl" lang="ar">اقرئي كل علاقة مرتين: مرة من كل جهة. الـ optionality من النص اللي جنب الـ entity اللي بلشتي منها، والـ cardinality من الطرف التاني.</p>
+    </article>
+
+    <article class="topic" id="c1-5">
+      <h3><span class="n">1.5</span>Recursive relationships<span class="s">DD 3-3 · s9</span></h3>
+      <div class="def"><b>Recursive relationship</b>: a relationship between an entity and itself, drawn as a loop ("pig's ear").</div>
+      <div class="card scenario"><h4>Scenario from the slides</h4><p>"Every employee has one manager. Each manager can manage several employees." Managers are also employees, so both live in one entity.</p>
+        <div class="erd fig"><script type="application/json">
+        {"w":520,"h":150,"ents":[{"id":"E","name":"EMPLOYEE","x":60,"y":20,"w":200,"attrs":[["#","ID"],["*","Last Name"],["*","Hire Date"]]}],
+         "rels":[{"a":"E","b":"E","ma":false,"mb":false,"ca":true,"cb":false,"na":"be managed by","nb":"manage","self":true}]}
+        </script></div>
+      </div>
+    </article>
+
+    <div class="warn"><h4>Common mistakes</h4><ul>
+      <li>Reading cardinality at the wrong end: for "each A … how many B", look at the shape <b>at B</b>.</li>
+      <li>Writing a number ("each department has 20 employees"): cardinality is only one or many.</li>
+      <li>Relationship names in CAPITALS: names are lowercase, entity names are UPPERCASE and singular.</li>
+    </ul></div>
+
+    <div class="prac">
+      <div class="prac-head"><h3>Practice: Chapter 1</h3><span class="prac-score"></span></div>
+      <div class="q" data-a="1"><p class="qt"><span class="tag">MCQ</span>A relationship is best described as:</p><ul class="opts"><li>A one-way link between tables</li><li>A bidirectional, significant association between entities</li><li>An attribute shared by two entities</li><li>A foreign key</li></ul><p class="ex">Relationships are bidirectional and named at both ends. <a href="#c1-1">→ 1.1</a></p></div>
+      <div class="q" data-a="0"><p class="qt"><span class="tag">MCQ</span>A dashed half of a relationship line means:</p><ul class="opts"><li>may be (optional)</li><li>must be (mandatory)</li><li>one or more</li><li>nontransferable</li></ul><p class="ex">Dashed = may be; solid = must be. <a href="#c1-3">→ 1.3</a></p></div>
+      <div class="q" data-a="2"><p class="qt"><span class="tag">MCQ</span>Cardinality answers the question:</p><ul class="opts"><li>Must it exist?</li><li>Is it unique?</li><li>How many?</li><li>Can it change?</li></ul><p class="ex">Optionality: must or may. Cardinality: how many. <a href="#c1-2">→ 1.2</a></p></div>
+      <div class="q" data-a="3"><p class="qt"><span class="tag">MCQ</span>An optional attribute is marked with:</p><ul class="opts"><li>#</li><li>*</li><li>a bar</li><li>o</li></ul><p class="ex"># UID, * mandatory, o optional. <a href="#c1-3">→ 1.3</a></p></div>
+      <div class="q" data-a="2"><p class="qt"><span class="tag">MCQ</span>The correct order of an ERDish sentence is:</p><ul class="opts"><li>A, EACH, cardinality, name, optionality, B</li><li>EACH, A, cardinality, optionality, name, B</li><li>EACH, A, optionality, name, cardinality, B</li><li>EACH, optionality, A, name, B, cardinality</li></ul><p class="ex">EACH → A → must be/may be → name → one and only one/one or more → B. <a href="#c1-4">→ 1.4</a></p></div>
+      <div class="q tf" data-a="T"><p class="qt"><span class="tag">T/F</span>A relationship can exist between an entity and itself.</p><p class="ex">True: a recursive relationship. <a href="#c1-5">→ 1.5</a></p></div>
+      <div class="q tf" data-a="F"><p class="qt"><span class="tag">T/F</span>Cardinality can be a specific number, such as 3.</p><p class="ex">False: only one and only one, or one or more. <a href="#c1-2">→ 1.2</a></p></div>
+      <details class="ans"><summary><span class="tag">Draw</span>"Each PRODUCT must be classified by one and only one PRODUCT TYPE. Each PRODUCT TYPE may classify one or more PRODUCTs." Draw it.</summary>
+        <div class="erd fig"><script type="application/json">
+        {"w":760,"h":130,"ents":[{"id":"P","name":"PRODUCT","x":30,"y":25,"w":190,"attrs":[["#","ID"],["*","Name"]]},{"id":"T","name":"PRODUCT TYPE","x":540,"y":25,"w":190,"attrs":[["#","Code"],["*","Description"]]}],
+         "rels":[{"a":"P","b":"T","ma":true,"mb":false,"ca":true,"cb":false,"na":"be classified by","nb":"classify"}]}
+        </script></div><p>Solid half at PRODUCT, dashed half at PRODUCT TYPE, crow's foot at PRODUCT, single toe at PRODUCT TYPE.</p></details>
+      <details class="ans"><summary><span class="tag">Essay</span>Explain optionality and cardinality with one example.</summary><p>Optionality says whether a relationship must exist (solid, "must be") or may not (dashed, "may be"). Cardinality says how many: one and only one (single toe) or one or more (crow's foot). Each EMPLOYEE must work in one and only one DEPARTMENT; each DEPARTMENT may have one or more EMPLOYEEs.</p></details>
+    </div>
+    <label class="done-tick"><input type="checkbox" data-done="ch1"> I reviewed this chapter</label>
+  </div>
+</section>
+
+<section class="band" id="ch2" data-short="2 SQL SELECT">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">2</span><h2>SELECT, WHERE and NULL</h2><p class="src">SQL 1-1 Anatomy of a SQL statement · SQL 1-2 Arithmetic and NULL · SQL 1-3 Aliases · SQL 2-1 WHERE</p></div>
+
+    <div class="cmap"><h4>Concept map</h4><ol class="flow">
+      <li><a href="#c2-1">SELECT … FROM</a>Choose columns (projection).</li>
+      <li><a href="#c2-2">Expressions + aliases</a>Compute and rename output columns.</li>
+      <li class="hl"><a href="#c2-3">WHERE</a>Choose rows (selection) with operators.</li>
+      <li class="hl"><a href="#c2-4">NULL</a>Unknown values that break the usual rules.</li>
+    </ol></div>
+
+    <p class="brief">Every query here is the same skeleton: <code>SELECT</code> picks the columns, <code>FROM</code> names the table, <code>WHERE</code> keeps the rows that match. The traps are in the details: operator precedence, inclusive ranges, wildcards, and NULL, which is never equal to anything. Every output below was run on the sample table.</p>
+
+    <article class="topic" id="c2-1">
+      <h3><span class="n">2.1</span>SELECT: projection and selection<span class="s">SQL 1-1 · s6</span></h3>
+      <div class="def"><b>Projection</b>: choosing which columns a query returns.</div>
+      <div class="def"><b>Selection</b>: choosing which rows a query returns, with WHERE.</div>
+      <span class="formula">SELECT columns FROM table WHERE condition;</span>
+      <p class="ar" dir="rtl" lang="ar">Projection = أعمدة (SELECT)، و Selection = صفوف (WHERE). سؤال مشهور بالامتحان.</p>
+    </article>
+
+    <article class="topic" id="c2-2">
+      <h3><span class="n">2.2</span>Arithmetic, precedence and aliases<span class="s">SQL 1-2 · s4 · SQL 1-3</span></h3>
+      <div class="def"><b>Column alias</b>: a new heading for an output column, written after the column, optionally with AS.</div>
+      <p class="why">Multiplication and division run before addition and subtraction; parentheses change the order.</p>
+      <div class="run"><pre><span class="k">SELECT</span> last_name, 12*(salary+100) <span class="k">AS</span> a, 12*salary+100 <span class="k">AS</span> b
+<span class="k">FROM</span> employees <span class="k">WHERE</span> employee_id = <span class="n">107</span>;</pre>
+        <div class="out"><table><thead><tr><th>LAST_NAME</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>Lorentz</td><td>51600</td><td>50500</td></tr></tbody></table></div>
+        <p class="rows">1 row returned · salary = 4200</p></div>
+    </article>
+
+    <article class="topic" id="c2-3">
+      <h3><span class="n">2.3</span>WHERE operators <span class="tag-hy">HIGH-YIELD</span><span class="s">SQL 2-1 · s8</span></h3>
+      <div class="scroll"><table class="cmp"><thead><tr><th></th><th>BETWEEN … AND</th><th>IN (…)</th><th>LIKE</th></tr></thead><tbody>
+        <tr><td>Use for</td><td>A range</td><td>A list of values</td><td>A pattern</td></tr>
+        <tr><td>Rule</td><td>Inclusive; lower limit first</td><td>Any one of the values</td><td><code>%</code> any number of characters, <code>_</code> exactly one</td></tr>
+      </tbody></table></div>
+      <div class="run"><pre><span class="k">SELECT</span> last_name, salary <span class="k">FROM</span> employees
+<span class="k">WHERE</span> salary <span class="k">BETWEEN</span> <span class="n">9000</span> <span class="k">AND</span> <span class="n">11000</span>;</pre>
+        <div class="out"><table><thead><tr><th>LAST_NAME</th><th>SALARY</th></tr></thead><tbody><tr><td>Hunold</td><td>9000</td></tr><tr><td>Zlotkey</td><td>10500</td></tr><tr><td>Abel</td><td>11000</td></tr></tbody></table></div>
+        <p class="rows">3 rows returned · both limits included</p></div>
+      <div class="run"><pre><span class="k">SELECT</span> last_name <span class="k">FROM</span> employees <span class="k">WHERE</span> last_name <span class="k">LIKE</span> <span class="s">'_o%'</span>;</pre>
+        <div class="out"><table><thead><tr><th>LAST_NAME</th></tr></thead><tbody><tr><td>Kochhar</td></tr><tr><td>Lorentz</td></tr></tbody></table></div>
+        <p class="rows">2 rows returned · second letter is "o"</p></div>
+    </article>
+
+    <article class="topic" id="c2-4">
+      <h3><span class="n">2.4</span>NULL values <span class="tag-hy">HIGH-YIELD</span><span class="s">SQL 1-2 · s9</span></h3>
+      <div class="def"><b>NULL</b>: a value that is unavailable, unassigned, unknown or inapplicable. It is not zero and not a space.</div>
+      <p class="why">Any arithmetic with NULL gives NULL, and <code>= NULL</code> never matches. Test with <code>IS NULL</code>.</p>
+      <div class="run"><pre><span class="k">SELECT</span> last_name, commission_pct <span class="k">FROM</span> employees
+<span class="k">WHERE</span> commission_pct <span class="k">IS NULL</span>;</pre>
+        <div class="out"><table><thead><tr><th>LAST_NAME</th><th>COMMISSION_PCT</th></tr></thead><tbody><tr><td>King</td><td class="nul">-</td></tr><tr><td>Kochhar</td><td class="nul">-</td></tr><tr><td>Hunold</td><td class="nul">-</td></tr><tr><td>Lorentz</td><td class="nul">-</td></tr><tr><td>Rajs</td><td class="nul">-</td></tr></tbody></table></div>
+        <p class="rows">5 rows returned</p></div>
+      <p class="ar" dir="rtl" lang="ar">الـ NULL مش صفر. أي عملية حسابية فيها NULL نتيجتها NULL، ولازم نستخدم IS NULL مش = NULL.</p>
+    </article>
+
+    <div class="warn"><h4>Common mistakes</h4><ul>
+      <li><code>WHERE commission_pct = NULL</code> returns no rows. Use <code>IS NULL</code>.</li>
+      <li><code>BETWEEN 11000 AND 9000</code> returns nothing: the lower limit comes first.</li>
+      <li>Forgetting quotes around text and dates: <code>'SA_REP'</code>.</li>
+      <li>Using a column alias in WHERE: aliases exist only in the output.</li>
+    </ul></div>
+
+    <div class="prac">
+      <div class="prac-head"><h3>Practice: Chapter 2</h3><span class="prac-score"></span></div>
+      <div class="q" data-a="0"><p class="qt"><span class="tag">MCQ</span>Choosing which <b>columns</b> to return is called:</p><ul class="opts"><li>Projection</li><li>Selection</li><li>Join</li><li>Concatenation</li></ul><p class="ex">Projection = columns, selection = rows. <a href="#c2-1">→ 2.1</a></p></div>
+      <div class="q" data-a="1"><p class="qt"><span class="tag">MCQ</span>For salary 4200, what does <code>12*salary+100</code> return?</p><ul class="opts"><li>51600</li><li>50500</li><li>50400</li><li>4300</li></ul><p class="ex">Multiplication first: 50400 + 100 = 50500. 51600 is the parenthesised version. <a href="#c2-2">→ 2.2</a></p></div>
+      <div class="q" data-a="2"><p class="qt"><span class="tag">MCQ</span>Which condition finds names whose <b>second</b> letter is "o"?</p><ul class="opts"><li>LIKE 'o%'</li><li>LIKE '%o'</li><li>LIKE '_o%'</li><li>LIKE '%o%'</li></ul><p class="ex"><code>_</code> is exactly one character, then "o". <a href="#c2-3">→ 2.3</a></p></div>
+      <div class="q" data-a="3"><p class="qt"><span class="tag">MCQ</span>Which rows does <code>BETWEEN 9000 AND 11000</code> include?</p><ul class="opts"><li>Only 9001 to 10999</li><li>Only 9000</li><li>Values above 11000</li><li>9000 to 11000, both included</li></ul><p class="ex">BETWEEN is inclusive. <a href="#c2-3">→ 2.3</a></p></div>
+      <div class="q tf" data-a="F"><p class="qt"><span class="tag">T/F</span><code>salary * NULL</code> returns the salary.</p><p class="ex">False: any arithmetic with NULL is NULL. <a href="#c2-4">→ 2.4</a></p></div>
+      <div class="q tf" data-a="F"><p class="qt"><span class="tag">T/F</span>A column alias can be used in the WHERE clause.</p><p class="ex">False. <a href="#c2-2">→ 2.2</a></p></div>
+      <details class="ans"><summary><span class="tag">Write</span>List the last name and job of employees who are SA_REP or IT_PROG.</summary>
+        <div class="run"><pre><span class="k">SELECT</span> last_name, job_id <span class="k">FROM</span> employees
+<span class="k">WHERE</span> job_id <span class="k">IN</span> (<span class="s">'SA_REP'</span>, <span class="s">'IT_PROG'</span>);</pre>
+          <div class="out"><table><thead><tr><th>LAST_NAME</th><th>JOB_ID</th></tr></thead><tbody><tr><td>Hunold</td><td>IT_PROG</td></tr><tr><td>Lorentz</td><td>IT_PROG</td></tr><tr><td>Abel</td><td>SA_REP</td></tr><tr><td>Grant</td><td>SA_REP</td></tr></tbody></table></div>
+          <p class="rows">4 rows returned</p></div></details>
+    </div>
+    <label class="done-tick"><input type="checkbox" data-done="ch2"> I reviewed this chapter</label>
+  </div>
+</section>
+
+<section class="band alt" id="method-1" data-short="Scenario to ERD">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">✎</span><h2>How to draw an ERD from a scenario</h2><p class="src">Part 4 of the exam, step by step</p></div>
+    <ol class="steps">
+      <li><b>Find entities.</b> Underline the nouns that have many instances (STUDENT, COURSE). Singular, CAPITALS.</li>
+      <li><b>List attributes</b> and mark each: # UID, * mandatory, o optional.</li>
+      <li><b>Find relationships</b> from the verbs (enrolls, teaches, places).</li>
+      <li><b>Ask four questions</b> per relationship: must every A have a B? How many B per A? And the same from B.</li>
+      <li><b>Write both ERDish sentences</b>, then <b>draw</b>: solid = must, dashed = may, crow's foot = many.</li>
+    </ol>
+    <div class="card scenario"><h4>Worked example</h4><p>"Each course is taught by exactly one instructor. An instructor may teach several courses."</p>
+      <div class="erd fig"><script type="application/json">
+      {"w":760,"h":130,"ents":[{"id":"C","name":"COURSE","x":30,"y":25,"w":190,"attrs":[["#","Code"],["*","Title"]]},{"id":"I","name":"INSTRUCTOR","x":540,"y":25,"w":190,"attrs":[["#","ID"],["*","Name"]]}],
+       "rels":[{"a":"C","b":"I","ma":true,"mb":false,"ca":true,"cb":false,"na":"be taught by","nb":"teach"}]}
+      </script></div>
+    </div>
+    <p class="ar" dir="rtl" lang="ar">بالامتحان: اكتبي الـ entities والـ attributes أول، بعدين الأسئلة الأربعة لكل علاقة، وبعدين ارسمي.</p>
+  </div>
+</section>
+
+<section class="band" id="glossary" data-short="Glossary">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">A–Z</span><h2>Glossary: every definition</h2><p class="src">For "define" questions. Built from the definitions above. Type to filter.</p></div>
+    <div class="gl-tools"><input id="glq" type="search" aria-label="Filter"></div>
+    <dl class="gl" id="gl"></dl>
+  </div>
+</section>
+
+<section class="band alt break" id="cheat" data-short="Cheat sheet">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">⚡</span><h2>Cheat sheet: the night before</h2><p class="src">Everything that is easy to lose marks on</p></div>
+    <div class="cheat">
+      <div><h4>Notation</h4><ul><li># UID · * mandatory · o optional</li><li>Solid = must · dashed = may</li><li>Toe = one · crow's foot = many</li></ul></div>
+      <div><h4>ERDish</h4><ul><li>EACH A must be/may be name one and only one/one or more B</li><li>Read twice, once from each side</li></ul></div>
+      <div><h4>SQL skeleton</h4><pre>SELECT col, expr AS alias
+FROM table
+WHERE condition;</pre></div>
+      <div><h4>Operators</h4><ul><li>BETWEEN low AND high (inclusive)</li><li>IN (list) · LIKE '_o%'</li><li>IS NULL, never = NULL</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band break" id="mock" data-short="Mock exam">
+  <div class="wrap">
+    <div class="chhead"><span class="chno">✓</span><h2>Mock midterm</h2><p class="src">Same parts as the sample midterm. Answer without looking, then grade.</p></div>
+    <div id="mock-root"></div>
+    <script type="application/json" id="mock-data">
+    {"duration":"90 min","parts":[
+     {"title":"Part 1: Choose the correct answer","questions":[
+      {"id":"M1","type":"mcq","topic":"Relationships","marks":1,"prompt":"Relationships in an ERD are:","options":["One-directional","Bidirectional","Always mandatory","Always one-to-one"],"answer":1,"explanation":"Relationships are bidirectional and named at both ends.","ref":"c1-1","source":"DD 3-1"},
+      {"id":"M2","type":"mcq","topic":"Relationships","marks":1,"prompt":"A crow's foot at the end of a line means:","options":["Zero","One and only one","One or more","Optional"],"answer":2,"explanation":"Crow's foot = one or more. Optional is a dashed line, not an end shape.","ref":"c1-2","source":"DD 3-1"},
+      {"id":"M3","type":"mcq","topic":"Relationships","marks":1,"prompt":"\"Must every order have a customer?\" asks about:","options":["Cardinality","Optionality","Transferability","The UID"],"answer":1,"explanation":"Must or may = optionality.","ref":"c1-2","source":"DD 3-1"},
+      {"id":"M4","type":"mcq","topic":"SQL","marks":1,"prompt":"WHERE performs:","options":["Projection","Selection","Aliasing","Sorting"],"answer":1,"explanation":"WHERE chooses rows: selection.","ref":"c2-1","source":"SQL 1-1"},
+      {"id":"M5","type":"mcq","topic":"SQL","marks":1,"prompt":"For salary 9000, <code>12*(salary+100)</code> returns:","options":["108100","109200","108000","9100"],"answer":1,"explanation":"Parentheses first: 9100 × 12 = 109200.","ref":"c2-2","source":"SQL 1-2"}]},
+     {"title":"Part 2: True or false","questions":[
+      {"id":"M6","type":"tf","topic":"Relationships","marks":1,"prompt":"Entity names are written singular and in capitals.","answer":true,"explanation":"EMPLOYEE, not employees.","ref":"c1-3","source":"DD 3-2"},
+      {"id":"M7","type":"tf","topic":"SQL","marks":1,"prompt":"<code>WHERE commission_pct = NULL</code> finds employees without commission.","answer":false,"explanation":"Nothing equals NULL: use IS NULL.","ref":"c2-4","source":"SQL 1-2"}]},
+     {"title":"Part 3: Write the query","questions":[
+      {"id":"M8","type":"code","topic":"SQL","marks":4,"lang":"sql","prompt":"Show the last name and salary of employees earning between 9000 and 11000.","modelAnswerCode":"SELECT last_name, salary\nFROM employees\nWHERE salary BETWEEN 9000 AND 11000;","rubric":["Correct columns (1)","BETWEEN with the lower limit first (2)","Correct table and syntax (1)"],"explanation":"Returns Hunold, Zlotkey and Abel on the sample data.","ref":"c2-3","source":"SQL 2-1"}]},
+     {"title":"Part 4: Draw the ERD","questions":[
+      {"id":"M9","type":"short","topic":"Relationships","marks":2,"prompt":"Write both ERDish sentences for: each order must be placed by one customer; a customer may place many orders.","modelAnswer":"<p>Each ORDER must be placed by one and only one CUSTOMER. Each CUSTOMER may place one or more ORDERS.</p>","rubric":["ORDER sentence (1)","CUSTOMER sentence (1)"],"explanation":"Optionality from the near half, cardinality from the far end.","ref":"c1-4","source":"DD 3-3"},
+      {"id":"M10","type":"draw","topic":"ERD drawing","marks":6,"prompt":"\"A department has many employees, but may have none yet. Every employee works in exactly one department.\" Draw the ERD.","modelAnswer":"<div class='erd fig'><script type='application/json'>{\"w\":760,\"h\":130,\"ents\":[{\"id\":\"E\",\"name\":\"EMPLOYEE\",\"x\":30,\"y\":25,\"w\":190,\"attrs\":[[\"#\",\"ID\"],[\"*\",\"Name\"]]},{\"id\":\"D\",\"name\":\"DEPARTMENT\",\"x\":540,\"y\":25,\"w\":190,\"attrs\":[[\"#\",\"ID\"],[\"*\",\"Name\"]]}],\"rels\":[{\"a\":\"E\",\"b\":\"D\",\"ma\":true,\"mb\":false,\"ca\":true,\"cb\":false,\"na\":\"work in\",\"nb\":\"have\"}]}<\/script></div>","rubric":["Two entities with UIDs (2)","Solid at EMPLOYEE, dashed at DEPARTMENT (2)","Crow's foot at EMPLOYEE (1)","Names at both ends (1)"],"explanation":"\"may have none\" makes the DEPARTMENT side optional.","ref":"method-1","source":"DD 3-3"}]}
+    ]}
+    </script>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="sig">
+  <span>Demo · sample data · not from a real student's files</span>
+  <span class="mono">Built with ExamForge · by Eng.Tala Al Safadi</span>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var AR=(document.documentElement.lang||"").slice(0,2)==="ar";
+var T=AR?{search:"ابحث…",found:"نتيجة",none:"لا نتائج",reviewed:"راجعت",correct:"صح",answered:"أجبت",retry:"أعد المحاولة",
+  submit:"سلّم وصحّح",right:"إجابة صحيحة",wrong:"إجابة خاطئة",blank:"لم تجب",rightAns:"الصحيح:",review:"راجع",model:"الإجابة النموذجية",rubric:"نقاط التصحيح",
+  markSelf:"صحّح نفسك بأمانة:",full:"كاملة",half:"نصف",zero:"صفر",pending:"صحّح الأسئلة المكتوبة بنفسك ليكتمل المجموع",score:"علامتك",byTopic:"حسب الموضوع",topic:"الموضوع",
+  toReview:"راجع هذه قبل الامتحان",tf:["صح","خطأ"],multi:"اختر كل ما ينطبق",write:"اكتب إجابتك هنا…",key:"مفتاح الإجابات",q:"س",marks:"علامة",total:"المجموع",dur:"المدة",n:"سؤال",
+  shuffle:"خلط",flipAll:"اقلب الكل",known:"شفتها",glq:"ابحث عن مصطلح…",diagFail:"تعذّر رسم المخطط"}
+ :{search:"Search…",found:"matches",none:"No matches",reviewed:"reviewed",correct:"correct",answered:"Answered",retry:"Try again",
+  submit:"Submit & grade",right:"Correct",wrong:"Not quite",blank:"Not answered",rightAns:"Correct answer:",review:"Review",model:"Model answer",rubric:"Marking points",
+  markSelf:"Mark yourself honestly:",full:"Full",half:"Half",zero:"Zero",pending:"Mark your written answers to complete the score",score:"Your score",byTopic:"By topic",topic:"Topic",
+  toReview:"Review these before the exam",tf:["True","False"],multi:"Select all that apply",write:"Write your answer here…",key:"Answer key",q:"Q",marks:"marks",total:"Total",dur:"Duration",n:"questions",
+  shuffle:"Shuffle",flipAll:"Flip all",known:"seen",glq:"Search a term…",diagFail:"Diagram failed to draw"};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function readJSON(n){try{return JSON.parse(n.textContent)}catch(e){console.error("ExamForge: invalid JSON",n,e);return null}}
+function labelOf(id){var t=document.getElementById(id);if(!t)return id;var h=t.querySelector("h3,h2");if(!h)return id;var c=h.cloneNode(true);$$(".s,.tag-hy",c).forEach(function(x){x.remove()});$$(".n",c).forEach(function(x){x.textContent=x.textContent.trim()+" "});return c.textContent.replace(/\s+/g," ").trim()}
+var STORE="examforge:"+document.title;
+var state={};try{state=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function fail(box){box.insertAdjacentHTML("afterbegin",'<p class="cap">'+T.diagFail+'</p>')}
+function marks(sp){return (sp.marks||[]).map(function(m){return '<circle class="mk" cx="'+m[1]+'" cy="'+m[2]+'" r="11"/><text class="mkt" x="'+m[1]+'" y="'+(m[2]+4)+'" text-anchor="middle">'+esc(m[0])+'</text>'}).join("")}
+function mount(box,sp,h,inner,label){var w=document.createElement("div");w.className="svgwrap";w.innerHTML='<svg viewBox="0 0 '+sp.w+' '+h+'" style="max-width:'+sp.w+'px" role="img" aria-label="'+esc(label)+'">'+inner+'</svg>';box.insertBefore(w,box.firstChild);return w}
+
+/* ---------- ERD (crow's foot: optionality, cardinality, barred, nontransferable, recursive, subtypes) ---------- */
+var LH=19,HEAD=30,PADB=10;
+function layoutEnt(e){var h=HEAD+(e.attrs||[]).length*LH+PADB;e.subBoxes=[];if(e.subs){h+=4;e.subs.forEach(function(s){var nn=s.subs||[],sh=26+(s.attrs||[]).length*LH+(nn.length?nn.length*30+6:0)+8;e.subBoxes.push({s:s,y:e.y+h,h:sh});h+=sh+8});h+=4}e.h=e.h||h}
+function drawEnt(e){var o='<rect class="ent" x="'+e.x+'" y="'+e.y+'" width="'+e.w+'" height="'+e.h+'" rx="12"/><text class="nm" x="'+(e.x+12)+'" y="'+(e.y+21)+'">'+esc(e.name)+'</text>';
+ (e.attrs||[]).forEach(function(t,i){o+='<text class="at" x="'+(e.x+12)+'" y="'+(e.y+HEAD+12+i*LH)+'"><tspan font-weight="800">'+esc(t[0])+'</tspan> '+esc(t[1])+'</text>'});
+ e.subBoxes.forEach(function(b){var x=e.x+14,w=e.w-28;o+='<rect class="sub" x="'+x+'" y="'+b.y+'" width="'+w+'" height="'+b.h+'" rx="9"/><text class="nm" x="'+(x+10)+'" y="'+(b.y+18)+'" style="font-size:12.5px">'+esc(b.s.name)+'</text>';
+  (b.s.attrs||[]).forEach(function(t,i){o+='<text class="at" x="'+(x+10)+'" y="'+(b.y+38+i*LH)+'"><tspan font-weight="800">'+esc(t[0])+'</tspan> '+esc(t[1])+'</text>'});
+  (b.s.subs||[]).forEach(function(n,i){var yy=b.y+28+(b.s.attrs||[]).length*LH+i*30;o+='<rect class="ent" x="'+(x+12)+'" y="'+yy+'" width="'+(w-24)+'" height="24" rx="7"/><text class="at" x="'+(x+22)+'" y="'+(yy+17)+'" font-weight="800">'+esc(n)+'</text>'})});
+ return o}
+function edgePts(A,B,r){var ac={x:A.x+A.w/2,y:A.y+A.h/2},bc={x:B.x+B.w/2,y:B.y+B.h/2},cl=function(v,lo,hi){return Math.max(lo,Math.min(hi,v))};
+ var hg=Math.max(B.x-(A.x+A.w),A.x-(B.x+B.w)),vg=Math.max(B.y-(A.y+A.h),A.y-(B.y+B.h));
+ if(hg>=vg){var right=B.x>A.x,ya,yb,top=Math.max(A.y,B.y),bot=Math.min(A.y+A.h,B.y+B.h);if(bot-top>30){ya=yb=(top+bot)/2}else{ya=cl(bc.y,A.y+18,A.y+A.h-18);yb=cl(ac.y,B.y+18,B.y+B.h-18)}
+  if(r.ay!=null)ya=r.ay;if(r.by!=null)yb=r.by;return [{x:right?A.x+A.w:A.x,y:ya},{x:right?B.x:B.x+B.w,y:yb}]}
+ var down=B.y>A.y,xa,xb,l=Math.max(A.x,B.x),rr=Math.min(A.x+A.w,B.x+B.w);if(rr-l>30){xa=xb=(l+rr)/2}else{xa=cl(bc.x,A.x+28,A.x+A.w-28);xb=cl(ac.x,B.x+28,B.x+B.w-28)}
+ if(r.ax!=null)xa=r.ax;if(r.bx!=null)xb=r.bx;return [{x:xa,y:down?A.y+A.h:A.y},{x:xb,y:down?B.y:B.y+B.h}]}
+function ln(p,q,c){return '<line class="rl '+(c||'')+'" x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'"/>'}
+function crow(P,d){var n={x:-d.y,y:d.x},Q={x:P.x+d.x*18,y:P.y+d.y*18};return ln(Q,{x:P.x+n.x*10,y:P.y+n.y*10})+ln(Q,P)+ln(Q,{x:P.x-n.x*10,y:P.y-n.y*10})}
+function barE(P,d){var n={x:-d.y,y:d.x},Q={x:P.x+d.x*28,y:P.y+d.y*28};return ln({x:Q.x+n.x*10,y:Q.y+n.y*10},{x:Q.x-n.x*10,y:Q.y-n.y*10})}
+function diamond(P,d){var n={x:-d.y,y:d.x},c={x:P.x+d.x*44,y:P.y+d.y*44},s=8;return '<polygon points="'+[[c.x+d.x*s,c.y+d.y*s],[c.x+n.x*s*.7,c.y+n.y*s*.7],[c.x-d.x*s,c.y-d.y*s],[c.x-n.x*s*.7,c.y-n.y*s*.7]].map(function(p){return p.join(",")}).join(" ")+'" fill="#fff" stroke="#15151A" stroke-width="1.6"/>'}
+function drawRel(r,E){var A=E[r.a],B=E[r.b],o='';
+ if(r.self||r.a===r.b){var L=r.side==="left",sg=L?-1:1,x=L?A.x:A.x+A.w,p1={x:x,y:A.y+A.h*.3},p2={x:x,y:A.y+A.h*.72},ox=x+sg*46,my=(p1.y+p2.y)/2,an=L?"end":"start";
+  o+='<path class="rl '+(r.ma?'':'dash')+'" d="M'+p1.x+' '+p1.y+'H'+ox+'V'+my+'"/><path class="rl '+(r.mb?'':'dash')+'" d="M'+ox+' '+my+'V'+p2.y+'H'+p2.x+'"/>';
+  if(r.ca)o+=crow(p1,{x:sg,y:0});if(r.cb)o+=crow(p2,{x:sg,y:0});
+  return o+'<text class="rn" x="'+(ox+sg*8)+'" y="'+(p1.y+4)+'" text-anchor="'+an+'">'+esc(r.na)+'</text><text class="rn" x="'+(ox+sg*8)+'" y="'+(p2.y+4)+'" text-anchor="'+an+'">'+esc(r.nb)+'</text>'}
+ var P=edgePts(A,B,r),P1=P[0],P2=P[1],Ln=Math.hypot(P2.x-P1.x,P2.y-P1.y)||1,d={x:(P2.x-P1.x)/Ln,y:(P2.y-P1.y)/Ln},M={x:(P1.x+P2.x)/2,y:(P1.y+P2.y)/2},nd={x:-d.x,y:-d.y};
+ o+=ln(P1,M,r.ma?'':'dash')+ln(M,P2,r.mb?'':'dash');
+ if(r.ca)o+=crow(P1,d);if(r.cb)o+=crow(P2,nd);if(r.bar==="a"||r.bar==="both")o+=barE(P1,d);if(r.bar==="b"||r.bar==="both")o+=barE(P2,nd);
+ if(r.diamond==="a")o+=diamond(P1,d);if(r.diamond==="b")o+=diamond(P2,nd);
+ if(Math.abs(d.y)<.3){var s=Math.sign(d.x);o+='<text class="rn" x="'+(P1.x+s*12)+'" y="'+(P1.y-9)+'" text-anchor="'+(s>0?"start":"end")+'">'+esc(r.na)+'</text><text class="rn" x="'+(P2.x-s*12)+'" y="'+(P2.y+20)+'" text-anchor="'+(s>0?"end":"start")+'">'+esc(r.nb)+'</text>'}
+ else{var sx=d.x<0?1:-1,q1={x:P1.x+d.x*40+sx*12,y:P1.y+d.y*40+4},q2={x:P2.x-d.x*40-sx*12,y:P2.y-d.y*40+4};o+='<text class="rn" x="'+q1.x+'" y="'+q1.y+'" text-anchor="'+(sx>0?"start":"end")+'">'+esc(r.na)+'</text><text class="rn" x="'+q2.x+'" y="'+q2.y+'" text-anchor="'+(sx>0?"end":"start")+'">'+esc(r.nb)+'</text>'}
+ return o}
+function plural(n){var up=n===n.toUpperCase();if(/[^AEIOU]Y$/i.test(n))return n.slice(0,-1)+(up?"IES":"ies");if(/(S|X|CH|SH)$/i.test(n))return n+(up?"ES":"es");return n+(up?"S":"s")}
+function erdish(r,E){var A=E[r.a].name,B=E[r.b].name;
+ return '<li>Each <b>'+esc(A)+'</b> '+(r.ma?"must":"may")+' '+esc(r.na)+' '+(r.cb?"one or more":"one and only one")+' <b>'+esc(r.cb?plural(B):B)+'</b>.'+(r.diamond?" <i>(nontransferable)</i>":"")+'</li><li>Each <b>'+esc(B)+'</b> '+(r.mb?"must":"may")+' '+esc(r.nb)+' '+(r.ca?"one or more":"one and only one")+' <b>'+esc(r.ca?plural(A):A)+'</b>.</li>'}
+function renderERD(box){var sp=readJSON(box.querySelector("script"));if(!sp)return fail(box);
+ try{var E={},h=sp.h||0,g="";sp.ents.forEach(function(e){layoutEnt(e);E[e.id]=e;h=Math.max(h,e.y+e.h+16)});sp.ents.forEach(function(e){g+=drawEnt(e)});(sp.rels||[]).forEach(function(r){g+=drawRel(r,E)});
+  var w=mount(box,sp,h,g+marks(sp),"ERD");
+  if(!sp.noErdish&&sp.rels&&sp.rels.length){var ul=document.createElement("ul");ul.className="erdish";ul.innerHTML=sp.rels.map(function(r){return erdish(r,E)}).join("");w.after(ul)}
+ }catch(e){console.error(e);fail(box)}}
+
+/* ---------- generic diagram: trees, flowcharts, state machines, networks, hierarchies, cycles ---------- */
+var dgN=0;
+function renderDG(box){var sp=readJSON(box.querySelector("script"));if(!sp)return fail(box);
+ try{var id="dg"+(++dgN),N={},g="",h=sp.h||0;
+  sp.nodes.forEach(function(n){n.lines=String(n.label).split("\n");var longest=Math.max.apply(null,n.lines.map(function(l){return l.length}));
+   n.w=n.w||Math.max(100,longest*8.2+30,n.sub?String(n.sub).length*6.4+26:0);n.h=n.h||(n.lines.length*17+(n.sub?16:0)+22);
+   if(n.shape==="circle"){n.w=n.h=Math.max(n.w,n.h)}if(n.shape==="diamond"){n.w*=1.35;n.h*=1.5}N[n.id]=n;h=Math.max(h,n.y+n.h+14)});
+  var defs='<defs><marker id="'+id+'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#44434C"/></marker></defs>';
+  function border(n,tx,ty){var cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy;if(!dx&&!dy)return {x:cx,y:cy};
+   if(n.shape==="circle"){var L=Math.hypot(dx,dy);return {x:cx+dx/L*n.w/2,y:cy+dy/L*n.h/2}}
+   if(n.shape==="diamond"){var k=1/(Math.abs(dx)/(n.w/2)+Math.abs(dy)/(n.h/2));return {x:cx+dx*k,y:cy+dy*k}}
+   var t=Math.min(Math.abs((n.w/2)/(dx||1e-9)),Math.abs((n.h/2)/(dy||1e-9)));return {x:cx+dx*t,y:cy+dy*t}}
+  (sp.edges||[]).forEach(function(e){var a=N[e.from],b=N[e.to];if(!a||!b)return;
+   var mk=e.arrow==="none"?"":(e.arrow==="both"?' marker-start="url(#'+id+'a)" marker-end="url(#'+id+'a)"':' marker-end="url(#'+id+'a)"'),cls="edge"+(e.dash?" dash":""),m;
+   if(e.from===e.to){var x0=a.x+a.w*.65,y0=a.y;g+='<path class="'+cls+'" d="M'+x0+' '+y0+'C'+(x0+10)+' '+(y0-46)+' '+(x0+60)+' '+(y0-20)+' '+(a.x+a.w)+' '+(a.y+a.h*.3)+'"'+mk+'/>';m={x:x0+34,y:y0-30}}
+   else{var ac={x:a.x+a.w/2,y:a.y+a.h/2},bc={x:b.x+b.w/2,y:b.y+b.h/2},p=border(a,bc.x,bc.y),q=border(b,ac.x,ac.y);
+    if(e.bend){var mx=(p.x+q.x)/2-(q.y-p.y)*e.bend,my=(p.y+q.y)/2+(q.x-p.x)*e.bend;g+='<path class="'+cls+'" d="M'+p.x+' '+p.y+'Q'+mx+' '+my+' '+q.x+' '+q.y+'"'+mk+'/>';m={x:(p.x+2*mx+q.x)/4,y:(p.y+2*my+q.y)/4}}
+    else{g+='<path class="'+cls+'" d="M'+p.x+' '+p.y+'L'+q.x+' '+q.y+'"'+mk+'/>';m={x:(p.x+q.x)/2,y:(p.y+q.y)/2}}}
+   if(e.label)g+='<text class="elbl" x="'+m.x+'" y="'+(m.y-5)+'" text-anchor="middle">'+esc(e.label)+'</text>'});
+  sp.nodes.forEach(function(n){var cls="node"+(n.tone?" "+n.tone:""),cx=n.x+n.w/2,cy=n.y+n.h/2;
+   if(n.shape==="circle")g+='<ellipse class="'+cls+'" cx="'+cx+'" cy="'+cy+'" rx="'+n.w/2+'" ry="'+n.h/2+'"/>'+(n.double?'<ellipse class="'+cls+'" cx="'+cx+'" cy="'+cy+'" rx="'+(n.w/2-5)+'" ry="'+(n.h/2-5)+'"/>':'');
+   else if(n.shape==="diamond")g+='<polygon class="'+cls+'" points="'+cx+','+n.y+' '+(n.x+n.w)+','+cy+' '+cx+','+(n.y+n.h)+' '+n.x+','+cy+'"/>';
+   else g+='<rect class="'+cls+'" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="'+(n.shape==="pill"?n.h/2:10)+'"/>';
+   var y0=cy-((n.lines.length-1)*17+(n.sub?16:0))/2+5;n.lines.forEach(function(l,i){g+='<text class="lbl" x="'+cx+'" y="'+(y0+i*17)+'" text-anchor="middle">'+esc(l)+'</text>'});
+   if(n.sub)g+='<text class="sublbl" x="'+cx+'" y="'+(y0+n.lines.length*17)+'" text-anchor="middle">'+esc(n.sub)+'</text>'});
+  mount(box,sp,h,defs+g+marks(sp),sp.title||"Diagram")
+ }catch(e){console.error(e);fail(box)}}
+function renderDiagrams(root){$$(".erd",root).forEach(function(b){if(!b.querySelector(".svgwrap"))renderERD(b)});$$(".dg",root).forEach(function(b){if(!b.querySelector(".svgwrap"))renderDG(b)})}
+renderDiagrams(document);
+
+/* ---------- navigation + progress ---------- */
+var pills=$("#pills"),bands=$$("main section.band[id]");
+bands.forEach(function(s){var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.dataset.short||labelOf(s.id);a.dataset.id=s.id;pills.appendChild(a)});
+var ticks=$$("[data-done]");
+function progress(){var n=0;ticks.forEach(function(cb){var on=!!(state.done&&state.done[cb.dataset.done]);cb.checked=on;if(on)n++;var a=pills.querySelector('[data-id="'+cb.dataset.done+'"]');if(a)a.classList.toggle("done",on)});
+ $("#prog").textContent=ticks.length?n+"/"+ticks.length+" "+T.reviewed:""}
+ticks.forEach(function(cb){cb.addEventListener("change",function(){state.done=state.done||{};state.done[cb.dataset.done]=cb.checked;save();progress()})});progress();
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;$$("a",pills).forEach(function(a){var on=a.dataset.id===e.target.id;a.classList.toggle("on",on);if(on)pills.scrollLeft=a.offsetLeft-pills.clientWidth/2+a.clientWidth/2})})},{rootMargin:"-35% 0px -60% 0px"});bands.forEach(function(s){io.observe(s)})}
+
+/* ---------- search ---------- */
+var search=$("#search"),info=$("#search-info"),hero=$("header.hero");search.placeholder=T.search;
+var UNIT="main .topic, main .card, main .warn, main .cmap, main .brief, main .q, main details.ans, main .run, main .fig, main .scroll, main .cheat>div, main .gl>div, main ol.steps>li, main .def";
+function units(){return $$(UNIT).filter(function(u){var p=u.parentElement&&u.parentElement.closest(".topic,.card,details.ans,.q,.warn,.cheat,.gl");return !p})}
+function clearMarks(){$$("mark.hit").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()})}
+function markIn(node,q){var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:function(t){return t.parentNode.closest("script,style,svg,mark")?2:1}}),l=[],t;while((t=w.nextNode()))l.push(t);
+ l.forEach(function(t){var i=t.data.toLowerCase().indexOf(q);if(i<0)return;var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);var m=document.createElement("mark");m.className="hit";r.surroundContents(m)})}
+var stt;search.addEventListener("input",function(){clearTimeout(stt);stt=setTimeout(run,160)});
+function run(){clearMarks();var q=search.value.trim().toLowerCase(),U=units();
+ if(!q){U.forEach(function(u){u.classList.remove("hidden")});bands.forEach(function(b){b.classList.remove("hidden")});hero.classList.remove("hidden");info.classList.add("hidden");return}
+ var hits=0;U.forEach(function(u){var ok=u.textContent.toLowerCase().indexOf(q)>-1;u.classList.toggle("hidden",!ok);if(ok){hits++;if(u.tagName==="DETAILS")u.open=true;markIn(u,q)}});
+ bands.forEach(function(b){b.classList.toggle("hidden",!U.some(function(u){return b.contains(u)&&!u.classList.contains("hidden")}))});
+ hero.classList.add("hidden");info.textContent=hits?hits+" "+T.found:T.none;info.classList.remove("hidden");window.scrollTo(0,0)}
+
+/* ---------- chapter practice: instant check, saved ---------- */
+$$(".prac").forEach(function(prac){var qs=$$(".q",prac),score=$(".prac-score",prac),sec=prac.closest("section"),key=sec?sec.id:"";
+ function upd(){var d=qs.filter(function(q){return q.classList.contains("done")}),ok=d.filter(function(q){return q.dataset.ok==="1"});if(score)score.textContent=T.answered+" "+d.length+"/"+qs.length+" · "+ok.length+" "+T.correct}
+ qs.forEach(function(q,qi){var ul=$(".opts",q);if(q.classList.contains("tf")&&!ul){ul=document.createElement("ul");ul.className="opts";ul.innerHTML="<li>"+T.tf[0]+"</li><li>"+T.tf[1]+"</li>";$(".qt",q).after(ul)}
+  var lis=$$("li",ul),ans=q.classList.contains("tf")?(String(q.dataset.a).toUpperCase()==="T"?0:1):+q.dataset.a,sk=key+":"+qi;
+  function pick(i,silent){if(q.classList.contains("done")||!lis[i])return;q.classList.add("done");if(lis[ans])lis[ans].classList.add("right");if(i!==ans)lis[i].classList.add("wrong");q.dataset.ok=i===ans?"1":"0";
+   if(!silent){state.prac=state.prac||{};state.prac[sk]=i;save()}upd()}
+  lis.forEach(function(li,i){li.tabIndex=0;li.setAttribute("role","button");li.addEventListener("click",function(){pick(i)});li.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}})});
+  if(state.prac&&state.prac[sk]!=null)pick(state.prac[sk],true)});
+ if(score){var rb=document.createElement("button");rb.className="btn";rb.type="button";rb.textContent="↺ "+T.retry;rb.style.cssText="padding:5px 12px;font-size:13px";
+  rb.onclick=function(){qs.forEach(function(q,qi){q.classList.remove("done");delete q.dataset.ok;$$("li",q).forEach(function(l){l.classList.remove("right","wrong")});if(state.prac)delete state.prac[key+":"+qi]});save();upd()};score.after(rb)}
+ upd()});
+
+/* ---------- glossary: built from every .def ---------- */
+var gl=$("#gl");if(gl){var items=[],seen={};$$("main .def").forEach(function(d){var b=d.querySelector("b");if(!b)return;var term=b.textContent.trim();if(seen[term.toLowerCase()])return;seen[term.toLowerCase()]=1;
+  var c=d.cloneNode(true);c.querySelector("b").remove();var def=c.innerHTML.replace(/^\s*[:：\-–—]\s*/,"").trim(),host=d.closest(".topic[id]")||d.closest("section[id]"),num=host&&host.querySelector(".n")?host.querySelector(".n").textContent:(host&&host.dataset.short||"");
+  items.push({term:term,def:def,id:host?host.id:"",num:num})});
+ items.sort(function(a,b){return a.term.localeCompare(b.term,AR?"ar":"en",{sensitivity:"base"})});
+ gl.innerHTML=items.map(function(it){return '<div><dt><span>'+esc(it.term)+'</span>'+(it.id?'<a href="#'+it.id+'">'+esc(it.num)+'</a>':'')+'</dt><dd>'+it.def+'</dd></div>'}).join("");
+ var glq=$("#glq");if(glq){glq.placeholder=T.glq;glq.addEventListener("input",function(){var v=glq.value.trim().toLowerCase();$$("#gl>div").forEach(function(d){d.hidden=!!v&&d.textContent.toLowerCase().indexOf(v)<0})})}}
+
+/* ---------- flashcards (optional) ---------- */
+var fcn=$("#flash-data"),fcRoot=$("#fc-root");if(fcn&&fcRoot){var F=readJSON(fcn)||[],kn={},fb=document.createElement("div"),fg=document.createElement("div");fb.className="fc-bar";fg.className="fc-grid";
+ var bS=document.createElement("button"),bA=document.createElement("button"),cnt=document.createElement("span");bS.className=bA.className="btn";bS.type=bA.type="button";bS.textContent=T.shuffle;bA.textContent=T.flipAll;cnt.className="count";fb.append(bS,bA,cnt);
+ function cu(){cnt.textContent=Object.keys(kn).length+" / "+F.length+" "+T.known}
+ function draw(list){fg.innerHTML="";list.forEach(function(c){var i=F.indexOf(c),b=document.createElement("button");b.type="button";b.className="fc";b.innerHTML='<div class="fc-in"><div class="fc-face fc-front">'+c.front+'</div><div class="fc-face fc-back">'+c.back+'</div></div>';b.onclick=function(){b.classList.toggle("flip");kn[i]=1;cu()};fg.appendChild(b)})}
+ bS.onclick=function(){var l=F.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}draw(l)};var fa=false;bA.onclick=function(){fa=!fa;$$(".fc",fg).forEach(function(f){f.classList.toggle("flip",fa)})};
+ fcRoot.append(fb,fg);draw(F);cu()}
+
+/* ---------- mock exam ---------- */
+var mn=$("#mock-data"),mRoot=$("#mock-root"),M=mn&&readJSON(mn);if(M&&mRoot){
+ var parts=M.parts||[{title:"",questions:M.questions||[]}],Q=[],selfS={},boxes=[];parts.forEach(function(p){p.questions.forEach(function(q){Q.push(q)})});
+ var total=Q.reduce(function(a,q){return a+(+q.marks||1)},0),isAuto=function(q){return q.type==="mcq"||q.type==="tf"||q.type==="multi"};
+ var meta=document.createElement("div");meta.className="mock-meta";meta.innerHTML='<span>'+Q.length+' '+T.n+'</span><span>'+T.total+': '+total+' '+T.marks+'</span>'+(M.duration?'<span>'+T.dur+': '+esc(M.duration)+'</span>':'');mRoot.appendChild(meta);
+ var n=0;parts.forEach(function(p){var pm=p.questions.reduce(function(a,q){return a+(+q.marks||1)},0);
+  if(p.title){var ph=document.createElement("div");ph.className="part";ph.innerHTML='<h3>'+esc(p.title)+'</h3><span>'+pm+' '+T.marks+'</span>';mRoot.appendChild(ph)}
+  if(p.intro){var pi=document.createElement("p");pi.innerHTML=p.intro;mRoot.appendChild(pi)}
+  p.questions.forEach(function(q){n++;var b=document.createElement("div");b.className="mq";b.id="mq-"+q.id;
+   var h='<div class="mq-top"><span class="mq-num">'+T.q+n+'</span><span class="mq-meta">'+(q.marks||1)+' '+T.marks+'</span></div><div class="qt">'+q.prompt+'</div>'+(q.code?'<pre>'+esc(q.code)+'</pre>':'')+(q.figure||'');
+   if(isAuto(q)){var o=q.type==="tf"?T.tf:q.options;if(q.type==="multi")h+='<div class="mq-meta">'+T.multi+'</div>';o.forEach(function(x,i){h+='<label class="opt"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="'+esc(q.id)+'" value="'+i+'"><span>'+x+'</span></label>'})}
+   else h+='<textarea class="'+(q.type==="code"?"code":"")+'" placeholder="'+T.write+'"></textarea>';
+   b.innerHTML=h+'<div class="verdict"></div>';$$("input",b).forEach(function(inp){inp.addEventListener("change",function(){$$(".opt",b).forEach(function(l){l.classList.toggle("sel",l.querySelector("input").checked)})})});mRoot.appendChild(b);boxes.push(b)})});
+ renderDiagrams(mRoot);
+ var act=document.createElement("div");act.className="mock-actions";var bSub=document.createElement("button"),bRe=document.createElement("button");bSub.className="btn primary";bRe.className="btn";bSub.type=bRe.type="button";bSub.textContent=T.submit;bRe.textContent=T.retry;bRe.style.display="none";act.append(bSub,bRe);mRoot.appendChild(act);
+ var res=document.createElement("div");res.className="result";mRoot.appendChild(res);
+ function cIdx(q){if(q.type==="tf")return [q.answer===true||q.answer==="T"||q.answer==="true"?0:1];return [].concat(q.answer).map(Number)}
+ function picked(b){return $$("input",b).filter(function(i){return i.checked}).map(function(i){return +i.value})}
+ function same(a,b){a=a.slice().sort();b=b.slice().sort();return a.length===b.length&&a.every(function(x,i){return x===b[i]})}
+ function go(q){return q.ref?'<p style="margin:8px 0 0;font-weight:700"><a href="#'+esc(q.ref)+'">'+(AR?"← ":"→ ")+T.review+': '+esc(labelOf(q.ref))+'</a>'+(q.source?' <span class="s">'+esc(q.source)+'</span>':'')+'</p>':''}
+ function grade(){Q.forEach(function(q,i){var b=boxes[i],v=$(".verdict",b),m=+q.marks||1;b.classList.add("graded");$$("input,textarea",b).forEach(function(x){x.disabled=true});
+  if(isAuto(q)){var c=cIdx(q),c2=picked(b),ok=same(c,c2),o=q.type==="tf"?T.tf:q.options;$$(".opt",b).forEach(function(l,k){if(c.indexOf(k)>-1)l.classList.add("right");else if(c2.indexOf(k)>-1)l.classList.add("wrong")});
+   v.className="verdict "+(ok?"ok":"no");v.innerHTML='<h4>'+(ok?"✓ "+T.right:"✕ "+(c2.length?T.wrong:T.blank))+'</h4>'+(ok?"":'<p><b>'+T.rightAns+'</b> '+c.map(function(k){return o[k]}).join(" · ")+'</p>')+'<p>'+(q.explanation||"")+'</p>'+go(q)}
+  else{v.className="verdict self";v.innerHTML='<h4>'+T.model+'</h4>'+(q.modelAnswerCode?'<pre>'+esc(q.modelAnswerCode)+'</pre>':'')+(q.modelAnswer||"")+((q.rubric||[]).length?'<p style="margin-top:8px"><b>'+T.rubric+'</b></p><ul>'+q.rubric.map(function(r){return"<li>"+r+"</li>"}).join("")+'</ul>':'')+(q.explanation?'<p>'+q.explanation+'</p>':'')+go(q)+
+   '<div class="selfmark"><b>'+T.markSelf+'</b><button type="button" class="btn" data-f="1">'+T.full+'</button><button type="button" class="btn" data-f=".5">'+T.half+'</button><button type="button" class="btn" data-f="0">'+T.zero+'</button></div>';
+   renderDiagrams(v);$$(".selfmark .btn",v).forEach(function(x){x.onclick=function(){selfS[q.id]=+x.dataset.f*m;$$(".selfmark .btn",v).forEach(function(y){y.classList.toggle("on",y===x)});sum()}})}});
+  sum();bSub.style.display="none";bRe.style.display="";res.scrollIntoView({behavior:"smooth",block:"center"})}
+ function sum(){var got=0,pend=0,tp={},miss=[];Q.forEach(function(q,i){var m=+q.marks||1,g=0,known=true;tp[q.topic]=tp[q.topic]||{g:0,t:0};tp[q.topic].t+=m;
+   if(isAuto(q))g=same(cIdx(q),picked(boxes[i]))?m:0;else if(selfS[q.id]==null){pend++;known=false}else g=selfS[q.id];got+=g;tp[q.topic].g+=g;if(known&&g<m)miss.push(q)});
+  var rows=Object.keys(tp).map(function(k){var t=tp[k],p=Math.round(t.g/t.t*100);return '<tr><td>'+esc(k)+'</td><td><span class="pct">'+(+t.g.toFixed(1))+' / '+t.t+'</span></td><td style="width:40%"><div class="bar"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":p>=40?"var(--warn)":"var(--bad)")+'"></i></div></td></tr>'}).join("");
+  var sr={},rev=miss.filter(function(q){if(!q.ref||sr[q.ref])return false;sr[q.ref]=1;return true}).map(function(q){return '<li><a href="#'+esc(q.ref)+'">'+esc(labelOf(q.ref))+'</a></li>'}).join("");
+  res.innerHTML='<div class="score"><span>'+T.score+'</span><span class="big">'+(+got.toFixed(1))+' / '+total+'</span><span class="pctl">'+Math.round(got/total*100)+'%</span></div>'+(pend?'<p class="pending">'+T.pending+' ('+pend+')</p>':'')+
+   '<h4 style="margin:18px 0 8px">'+T.byTopic+'</h4><div class="scroll"><table><thead><tr><th>'+T.topic+'</th><th>'+T.score+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(rev?'<h4 style="margin:18px 0 6px">'+T.toReview+'</h4><ul>'+rev+'</ul>':'');
+  res.classList.add("show")}
+ function reset(){selfS={};res.classList.remove("show");boxes.forEach(function(b){b.classList.remove("graded");$(".verdict",b).innerHTML="";$$("input,textarea",b).forEach(function(x){x.disabled=false;if(x.type==="radio"||x.type==="checkbox")x.checked=false;else x.value=""});$$(".opt",b).forEach(function(l){l.className="opt"})});bSub.style.display="";bRe.style.display="none";$("#mock").scrollIntoView({behavior:"smooth"})}
+ bSub.onclick=grade;bRe.onclick=reset;
+ var key=document.createElement("div");key.className="print-only";key.innerHTML='<h3 style="margin-top:20px">'+T.key+'</h3><ol>'+Q.map(function(q){var a=isAuto(q)?cIdx(q).map(function(k){return (q.type==="tf"?T.tf:q.options)[k]}).join(" · "):(q.modelAnswer||"")+(q.modelAnswerCode?"<pre>"+esc(q.modelAnswerCode)+"</pre>":"");return "<li>"+a+(q.explanation?"<br><small>"+q.explanation+"</small>":"")+"</li>"}).join("")+'</ol>';mRoot.appendChild(key);renderDiagrams(key)}
+
+window.addEventListener("beforeprint",function(){$$("details").forEach(function(d){d.open=true})});
+})();
+</script>
+</body>
+</html>

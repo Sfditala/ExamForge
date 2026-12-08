@@ -19,17 +19,17 @@ It runs **2 to 4 rounds**, at most 4 questions per round, and every question is 
 Always ask:
 
 - **Language of the page**
-  - Arabic explanation, technical terms kept in English as in the files
-  - English
-  - Same language as the files
-  - (Put first and recommend whichever matches the files and the student's own messages.)
-- **Weak spots**: "Which parts do you feel weakest in?" Options: the 2 or 3 hardest-looking topics found in Phase 1, plus "Not sure: weight by the exam". Multi-select. Weak topics get more depth, more self-quiz and more mock questions.
+  - English content + short Arabic notes after hard ideas (Recommended when the files and exam are in English and the student writes in Arabic: the exam's words stay intact, the Arabic makes them click)
+  - Fully Arabic, technical terms kept in English as in the files
+  - English only
+  - (Recommend whichever matches the exam's language and the student's own messages.)
+- **Weak spots**: "Which parts do you feel weakest in?" Options: the 2 or 3 hardest-looking topics found in Phase 1, plus "Not sure: weight by the exam". Multi-select. Weak topics get more depth, more practice and more mock questions.
 
 Ask when relevant:
 
 - **Exam format** (only if there is no past exam): MCQ / short answers / problems or code writing / mixed. Multi-select. Then duration and total marks if they know them.
 - **Exam scope**: if the files cover more than the exam (e.g. 6 chapters, midterm on 3), confirm which chapters are in.
-- **Exam date**: only if it changes the depth (e.g. "tomorrow" → the quick sheet becomes the priority).
+- **Exam date**: only if it changes the depth (e.g. "tomorrow" → the cheat sheet and high-yield topics come first).
 
 ## Round 2: Sections for this course (always)
 
@@ -37,14 +37,15 @@ Offer only the sections whose signal was found. Use one multi-select question, o
 
 | Signal found | Section to offer | How to phrase it |
 |---|---|---|
+| `notation` | Diagrams in the course's notation + a notation legend | "Every ERD drawn with crow's feet, with its ERDish under it, and a legend of the symbols" |
+| `code` | Code run on real data | "Every query run on the course's sample tables, with the real output" |
+| `applied` | Method guides | "How to draw an ERD from a scenario / write a query from a request: steps + a worked example" |
 | `confusables` | Comparison tables | "Comparison tables for: X vs Y, A vs B, …" (name the pairs) |
-| `process` | Concept maps / flow diagrams | "A map of how … connects" / "the … life cycle as a diagram" |
-| `problems` | Problems & fixes | "When … happens, why, and how to solve it, step by step" |
-| `code` | Code Lab | "Templates for …, output tracing, common errors" |
-| `memorization` | Flashcards + quick sheet | "Flip cards for the N terms, and a one-page sheet for the last 10 minutes" |
-| `math` | Formula sheet + worked examples | "Every formula with its units and when to use it" |
+| `process` | Step diagrams | "The … life cycle as a diagram" |
+| `memorization` | Flashcards | "Flip cards for the N terms" |
+| `math` | Formula blocks + worked calculations | "Every formula with its units and when to use it" |
 
-Always included without asking: concepts, self-quiz per section, mock exam, coverage map. Say so in one line so the student knows.
+Always included without asking: the course map at the top; in every chapter a concept map first, the explained topics, common mistakes and practice questions last; then the glossary, cheat sheet and mock exam. Say so in one line so the student knows.
 
 Also ask in round 2:
 

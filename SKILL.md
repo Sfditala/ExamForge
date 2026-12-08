@@ -1,97 +1,96 @@
 ---
 name: examforge
-description: Turns a student's own course files (lecture slides, chapter PDFs, notes) and optional past exams into a complete, source-traced exam review page with an auto-graded mock exam, as one interactive HTML file that also prints cleanly. Use whenever a student wants to study, revise or prepare for an exam, quiz, midterm or final from their materials, or asks for a summary, review sheet, cheat sheet, study guide, practice exam or mock test of a chapter, lecture or course, in any subject and any language (Arabic included: مراجعة، ملخص، تلخيص شابتر، امتحان، نصفي، فاينل، أسئلة تدريبية).
+description: Turns a student's own course files (lecture slides, chapter PDFs, notes) and optional past exams into one complete, source-traced exam review page as an interactive HTML file that also prints cleanly. Every chapter opens with a concept map, then explains every idea (definitions, why, when, comparison tables, diagrams in the course's own notation, code with real output, worked scenarios, common mistakes) and ends with practice questions; the page ends with a glossary, cheat sheet and a mock exam in the real exam's style that grades itself. Use whenever a student wants to study, revise or prepare for an exam, quiz, midterm or final from their materials, or asks for a summary, review, study guide, cheat sheet, practice questions or mock exam of a chapter, lecture or course, in any subject and any language (Arabic included: مراجعة، ملخص، تلخيص شابتر، امتحان، نصفي، فاينل، أسئلة تدريبية).
 ---
 
 # ExamForge
 
-ExamForge builds **the one reference a student needs for an exam**, made only from the student's own files.
-The output is a single HTML page: a review built around the exam, plus a mock exam in the exam's own style, auto-graded, with every wrong answer explained and linked back to its section of the review.
+ExamForge builds **the one reference a student needs for an exam**, made only from the student's own files. Holding this page, the student should be able to answer any question the exam can ask and write any code or diagram it can demand.
 
-The standard is world-class: **complete coverage, exam alignment, traceable accuracy, and a quality gate before delivery.** A page that misses a topic from the files, or states something the files do not support, has failed.
+The page always has the same shape:
 
-Follow the phases in order. Do not skip the interview, and do not build before the student approves the plan.
+```
+PAGE      Course map (the whole scope in one picture)  →  exam map  →  chapters  →  method guides  →  glossary  →  cheat sheet  →  Mock exam
+CHAPTER   Concept map  →  in brief  →  every topic, explained  →  common mistakes  →  Practice  →  "I reviewed this chapter"
+```
+
+**Maps first, questions last**: in the page and in every chapter.
+
+The standard is world-class: **complete coverage, exam alignment, traceable accuracy, real depth, and a quality gate before delivery.** A page that drops a topic, invents a fact, shows code output that was never run, or only lists terms without explaining them has failed.
+
+Follow the phases in order. Do not skip the interview. Do not build before the student approves the plan.
 
 ---
 
 ## Phase 0: Intake
 
-1. Find the files the student gave (uploads, paths, pasted text). Read **all** of them, fully. For large decks, read in parts until every page or slide has been read.
-2. If there are no course files, ask for them and stop. ExamForge never writes a review from general knowledge.
-3. Note any past exam, sample exam, quiz or question bank separately: it drives Phase 1.3.
+1. Find the files the student gave (uploads, paths, pasted text). Read **all** of them, fully: every slide, every page, including tables, code and figures. For large decks, read in parts until everything has been read.
+2. No course files → ask for them and stop. ExamForge never writes a review from general knowledge.
+3. Keep any past exam, sample exam, quiz or question bank apart: it drives Phase 1.3.
 
 ## Phase 1: Silent analysis (before any question)
 
-Do this work before asking anything, so the interview is specific to this course.
-
-1. **Topic inventory.** List every topic, concept, definition, formula, algorithm, process, example and figure in the files, each with its source (`file · slide/page`). This list is the coverage contract: every item must appear in the final page.
-2. **Content signals.** Detect what the material contains:
-   | Signal | Look for |
-   |---|---|
-   | `code` | code blocks, pseudocode, algorithms, syntax, program output |
-   | `problems` | worked problems, calculations, troubleshooting, "when X happens, do Y", causes and fixes |
-   | `confusables` | concepts that are similar, paired or easy to mix up (X vs Y) |
-   | `process` | steps, stages, life cycles, pipelines, hierarchies, cause → effect chains |
-   | `memorization` | many terms, definitions, lists, classifications, numbers to remember |
-   | `math` | formulas, derivations, units |
-3. **Exam analysis** (if a past exam exists): question types and their share of marks, topics tested and how often, phrasing style (e.g. "explain", "compare", "trace the output", "write a function"), difficulty, length and timing.
-4. **Ambiguities.** Note anything unclear, contradictory, cut off, or referenced but missing from the files.
-5. **Scale.** Estimate the size (topics, pages) and how varied the content is. This sets how many interview rounds you need.
+1. **Topic inventory.** Every topic, definition, rule, notation, formula, algorithm, syntax, process, example, scenario and figure, each with its source (`file · slide/page`). This list is the coverage contract.
+2. **Content signals.**
+   | Signal | Look for | Leads to |
+   |---|---|---|
+   | `notation` | a visual language: ERD, UML, flowcharts, circuits, trees, graphs, structures | diagrams drawn in that notation + a notation legend |
+   | `code` | SQL, programs, pseudocode, syntax, outputs | code run on real data, with real output |
+   | `applied` | scenarios to model, problems to solve, "draw/write/design" tasks | method guides + worked examples |
+   | `confusables` | paired or look-alike concepts | comparison tables |
+   | `process` | stages, cycles, pipelines, cause → effect | concept maps, step diagrams |
+   | `memorization` | many terms, lists, classifications | glossary focus, flashcards |
+   | `math` | formulas, derivations, units | formula blocks, worked calculations |
+3. **Exam analysis** (if a past exam exists): parts and question types, marks per part, topics tested and how often, phrasing ("define", "differentiate", "draw the ERD", "write the query", "trace"), difficulty, timing.
+4. **Ambiguities**: unclear, contradictory, cut off, or referenced but missing.
+5. **Scale**: chapters, topics, variety. Sets the number of interview rounds.
 
 ## Phase 2: The interview (2 to 4 rounds)
 
-Read `references/interview.md` before the first round. It holds the question bank and the rules.
-
-- Use the `AskUserQuestion` tool when it is available. Otherwise ask in chat as numbered questions, each with lettered options, and let the student answer in one line (e.g. `1b 2a 3a,c`).
-- **Round 1 always opens by showing what you understood**: two or three lines naming the course, the number of topics, the content signals found and, if there was a past exam, its shape. This proves the analysis and builds trust.
-- **Only offer what this material contains.** No Code Lab for a history course, no comparison tables when nothing is comparable. Every option is backed by something you found in Phase 1.
-- Every question has ready options. Mark the best option for this course `(Recommended)` and say why in its description.
-- Rounds: 1 and 2 always; 3 when the material is large or varied; 4 only to resolve ambiguities from Phase 1.4. Never more than 4.
-- Ask the student their **language** every time (see `references/interview.md`).
+Read `references/interview.md` first.
+- Use `AskUserQuestion` when available; otherwise numbered questions with lettered options, answered in one line (`1b 2a 3a,c`).
+- **Round 1 opens with what you found** (course, chapters, topics, signals, exam shape) in two or three lines.
+- **Offer only what this material contains**, naming real items from the files. Mark the best option `(Recommended)` and say why.
+- Rounds 1–2 always, 3 for large or varied material, 4 only for ambiguities. Never more than 4.
 
 ## Phase 3: The plan
 
-Show the plan in a short message and wait for approval:
-- the sections the page will contain, in order;
-- the mock exam: number of questions, types, total marks, which topics it weights;
-- the language;
-- anything missing from the files that the page will flag.
-
-Change the plan if asked. Build only after the student agrees.
+A short message, then wait for approval: language and accent colour; chapters in order; for each, the diagrams, code and method guides it will contain; the extra sections; the mock exam (parts, question count, marks); anything missing from the files that will be flagged.
 
 ## Phase 4: Build the page
 
-1. Copy `assets/template.html` to the output location as `ExamForge_<Course>_<Chapters>.html` (in the student's working folder; ask if unclear).
-2. Read `references/components.md`: it defines every component (concept card, comparison table, concept map, problem card, code lab, self-quiz, flashcards, quick sheet, alignment and coverage tables) and the JSON formats for the mock exam and flashcards.
-3. Fill the placeholders (`{{...}}`), then write the sections in this order, keeping only those in the approved plan:
-   1. **Exam map**: exam alignment table, high-yield topics. (Always, when exam info exists.)
-   2. **Concepts**: one section per chapter/topic group, in the files' order. (Always.)
-   3. **Comparison tables**, **concept maps**, **problems & fixes**, **code lab**: placed inside the chapter they belong to, or as their own sections when they span chapters.
-   4. **Self-quiz**: a few hidden-answer questions at the end of each chapter section. (Always.)
-   5. **Flashcards** and **quick sheet** (last 10 minutes).
-   6. **Mock exam**. (Always.)
-   7. **Coverage map**. (Always.)
-4. Writing rules:
-   - **Source every fact**: each concept, row, problem and question carries its source chip (`Lec 3 · s12`). Use the file's own short name.
-   - **Never invent.** If the files do not explain something the student needs, write a `missing` callout: "Not in the material: check with your instructor." Do not fill the gap from general knowledge unless the student explicitly asked for it in the interview; if they did, label every such addition `Outside the material`.
-   - **Keep the files' terminology** exactly, in its original language and spelling: these are the words the exam will use. In an Arabic page, keep technical terms in English inline.
-   - **High-yield**: mark topics the past exam tested, or the files stress ("important", repeated, boxed), with the `hy` badge.
-   - **Explain, don't copy.** Definitions are short and exact; then the meaning in plain words; then an example (from the files when there is one).
-   - **Code and solutions must be correct.** Trace every code output and redo every calculation before writing it down.
-   - One idea per card. Short sentences. No filler.
-5. **Mock exam**: write it as JSON in the `mock-data` block. Mirror the past exam's question types, mark split and phrasing; without a past exam, follow the format the student described. Every question has: topic, marks, answer or model answer, an explanation, the `ref` id of the section that teaches it, and its source. Spread questions across the coverage, weighted to high-yield topics. Objective types (MCQ, true/false, multi-select) are auto-graded; written types (short answer, code, problem) show a model answer and a rubric the student marks themselves, so the score stays honest.
+1. Copy `assets/template.html` to the student's folder as `ExamForge_<Course>_<Scope>.html`. Read `references/components.md` fully before writing.
+2. **Write in passes**, not in one go: a full page is large. Build the head, hero and course map; then each chapter in turn (appending or editing section by section); then method guides, cheat sheet, mock exam; then the exam map and coverage table last, from what you actually wrote.
+3. **Course map** (first thing in the page): one step per chapter in learning order with its one-line contribution, framed as the course's story ("how a database is born"). Add the notation legend when the subject has a visual notation.
+4. **Each chapter**, always in this order:
+   1. **Head** with its exact source.
+   2. **Concept map**: 4–7 linked steps showing how the chapter's ideas build on each other; high-yield steps highlighted.
+   3. **In brief**: the big idea in 2–4 sentences.
+   4. **Topics**, numbered like the course (3.1, 3.2…). For every topic, as it applies: the exact **definition** (`.def`, which also feeds the glossary); **why** it exists and **when** to use it or spot it; how it relates to its neighbours; a **comparison table** for anything that pairs or contrasts; a **diagram in the course's own notation** (ERD, tree, flow, state machine…) whenever the idea is visual; **code with its real output**; the course's **worked scenarios**, quoted then solved; an **Arabic note** after hard ideas when the student chose bilingual.
+   5. **Common mistakes**: the specific slips that cost marks in this chapter.
+   6. **Practice**: 8–15 questions in the exam's style. Instant-check MCQ and true/false first, then reveal-answer essay, scenario, draw and code questions with full model answers (diagrams drawn, code run). Every explanation says why and links to its topic.
+   7. **"I reviewed this chapter"** tick.
+5. **Method guides**: one per applied question type in the exam (draw an ERD from a scenario, write a query from a request, solve a problem type): the full procedure as steps, then one worked example from start to finish.
+6. **Glossary** builds itself from the `.def` blocks. **Cheat sheet**: the night-before page. **Flashcards** only if chosen.
+7. **Mock exam** (the last section): parts that mirror the real exam (same question types, order, mark split, phrasing, and difficulty); without a past exam, the format the student described. Weight high-yield topics and the student's weak spots. Every question: topic, marks, answer or model answer with rubric, explanation, `ref` to the topic that teaches it, source.
+8. **Exam map + coverage table**: question types → marks → where to prepare; every inventory topic → where it is taught → which questions test it.
+
+### Writing rules
+- **Never invent.** Only what the files support. Gaps get a `missing` callout ("Not in the material: check with your instructor"). Outside knowledge only if the student allowed it, labelled `Outside the material`.
+- **Source every topic** with a chip (`DD 3-2 · s7`) and every chapter with its full source line.
+- **Keep the files' terminology** and notation exactly: these are the exam's words.
+- **Explain, don't list.** Definition → meaning → why → when → example → how it differs from its neighbour. Depth is the point.
+- **Run every piece of code** (see components.md → "Running code"): sample tables, queries, programs, model answers. Show the real output. If it cannot run, trace it by hand and say so.
+- **Draw, don't describe**, whenever the course draws: an ERD question gets an ERD, a tree question gets a tree.
+- **Redo every calculation and check every answer** before writing it.
+- One idea per block. Short sentences. No filler, no decoration.
 
 ## Phase 5: Quality gate
 
-Read `references/quality-checklist.md` and check the page against every item. Fix every failure before delivery. Then, if a browser or Playwright is available, open the page once, confirm there are no console errors, the mock exam grades, and the print preview does not cut content.
+Read `references/quality-checklist.md` and check every item; fix every failure. Then open the page in a browser if one is available (Playwright is often installed): no console errors, every diagram drawn and legible (look at a screenshot), practice and mock grade correctly, search works, print preview cuts nothing.
 
 ## Phase 6: Deliver
 
-Give the student:
-- the file path (or the published link if the environment publishes pages);
-- one line on what the page contains: sections, number of concepts, mock exam size;
-- coverage: "N of N topics from your files covered";
-- every gap flagged as missing from the material, so they can ask their instructor;
-- how to use it: "study the review, then take the mock exam without looking; after grading, follow the links on your wrong answers."
+Give: the file path (or link); one line on what it holds (chapters, topics, diagrams, practice questions, mock size); "Coverage: N of N topics from your files"; every gap flagged as missing, so they can ask their instructor; how to use it: "each chapter: map → read → practice → tick it. Then the mock exam without looking, and follow the links under your wrong answers."
 
-Do not paste the page content into the chat.
+Do not paste the page into the chat.

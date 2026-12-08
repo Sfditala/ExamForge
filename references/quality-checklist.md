@@ -2,11 +2,23 @@
 
 Check every item before delivery. Fix each failure, then check again. Report anything you could not fix to the student.
 
+## Structure
+- [ ] The page opens with the course map and ends with the mock exam.
+- [ ] Every chapter opens with its concept map and ends with its practice block and the "reviewed" tick.
+- [ ] Every chapter has: source line, concept map whose steps link to real topics, in brief, numbered topics, common mistakes, 8–15 practice questions.
+
+## Depth
+- [ ] Every topic explains, not just lists: definition, meaning, why, when, example, and how it differs from its neighbour where that matters.
+- [ ] Every definition the exam could ask is in a `.def` (so the glossary is complete).
+- [ ] Every visual idea is drawn in the course's notation (ERD, tree, flow…), and every diagram renders and is legible in a screenshot.
+- [ ] Every worked scenario from the files is included and solved.
+- [ ] Every applied question type of the exam has a method guide with a worked example.
+
 ## Coverage
-- [ ] Every item of the Phase 1 topic inventory appears in the page, and in the coverage map with a link to its section.
+- [ ] Every item of the Phase 1 topic inventory appears in the page, and in the coverage table with a link to its section.
 - [ ] Minor topics are short but present: nothing from the files was dropped.
 - [ ] Every topic the past exam tested is covered and marked high-yield.
-- [ ] The coverage map line "N of N topics" is true.
+- [ ] The coverage line "N of N topics" is true.
 
 ## Exam alignment
 - [ ] The exam map lists each question type of the past exam (or the format the student described) and where the page prepares for it.
@@ -18,12 +30,13 @@ Check every item before delivery. Fix each failure, then check again. Report any
 - [ ] No statement goes beyond the files, except text labeled `Outside the material` when the student asked for it.
 - [ ] Gaps are flagged with a `missing` callout, and listed again in the delivery message.
 - [ ] Terminology matches the files exactly.
-- [ ] Every code sample runs as written (or is clearly marked pseudocode); every traced output and every calculation has been redone and is correct.
+- [ ] Every code sample and model answer was actually run, and the output shown is the real output (or is labelled as traced by hand); every calculation has been redone.
 - [ ] Every mock answer is correct, unambiguous, and its explanation says why the other options are wrong.
 
 ## Mock exam mechanics
-- [ ] The `mock-data` JSON parses. Each question has `id`, `type`, `topic`, `marks`, `prompt`, `explanation`, `ref`, `source`, and either `answer` or `modelAnswer` + `rubric`.
-- [ ] Every `ref` matches an existing section or card `id`.
+- [ ] The `mock-data` JSON parses; the mock is organised in parts like the real exam. Each question has `id`, `type`, `topic`, `marks`, `prompt`, `explanation`, `ref`, `source`, and either `answer` or `modelAnswer` + `rubric`.
+- [ ] Every practice `data-a` index points at the right option.
+- [ ] Every `ref` and every `href="#…"` matches an existing id.
 - [ ] MCQ `answer` indexes are within range; options are similar in length so the answer isn't guessable.
 
 ## Page
