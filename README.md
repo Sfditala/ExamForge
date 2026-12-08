@@ -8,6 +8,7 @@
   <img alt="Arabic and English" src="https://img.shields.io/badge/language-Arabic%20%7C%20English-121014?style=flat-square">
   <img alt="Output" src="https://img.shields.io/badge/output-HTML%20%2B%20PDF-121014?style=flat-square">
   <img alt="Prompt version" src="https://img.shields.io/badge/also%20works%20in-ChatGPT%20%7C%20Gemini-5E575D?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-121014?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -128,6 +129,7 @@ ExamForge/
 │   └── demo.html                    A full sample page (demo data)
 ├── docs/                            README images
 ├── PROMPT.md                        Prompt version for other assistants
+├── LICENSE                          MIT
 └── ExamForge.zip                    The skill, packaged for upload to Claude
 ```
 
@@ -136,6 +138,10 @@ ExamForge/
 - The review is only as complete as the files you give it.
 - It is a study tool, not a substitute for attending class or doing the work yourself.
 - Diagrams are drawn by the page itself, so it works offline; only the web fonts need a connection.
+
+## License
+
+[MIT](LICENSE). Free to use, change and share, with credit.
 
 ## بالعربي
 
