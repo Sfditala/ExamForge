@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Learning · Ch. 2 · ExamForge (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F3; --surface:#FFFFFF; --surface-2:#FBFAF8; --ink:#16141A; --ink-2:#4A4550; --muted:#857F88;
+  --line:#E6E1DD; --line-2:#D6CFCA;
+  --accent:#B3122E; --accent-soft:#FBE9EC; --accent-ink:#7E0C20;
+  --good:#1E8E5A; --good-soft:#E5F5EC; --warn:#B26A00; --warn-soft:#FFF3DC; --bad:#C4283E; --bad-soft:#FDE8EB;
+  --info:#3D5A73; --info-soft:#EAF0F5;
+  --code-bg:#17141B; --code-ink:#F2EEEB;
+  --r:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(22,20,26,.04),0 4px 16px rgba(22,20,26,.05);
+  --font:"Manrope","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-ar:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-w:280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+html[dir=rtl] body{font-family:var(--font-ar);font-weight:400;font-size:17px;line-height:1.85}
+a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:currentColor}
+code,kbd,pre,.mono{font-family:var(--mono)}
+:not(pre)>code{background:#EFEBE8;border-radius:6px;padding:.1em .4em;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate}
+h1,h2,h3,h4{line-height:1.25;margin:0;letter-spacing:-.015em}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:0}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 28px 80px}
+nav.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:28px 0 28px;scrollbar-width:thin}
+main{min-width:0;padding-top:28px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px 40px;box-shadow:var(--shadow);margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
+.brand{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:800}
+.hero .sub{color:var(--ink-2);margin:8px 0 0;font-size:1.05em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.howto{margin-top:20px;padding:14px 18px;border-radius:var(--r-sm);background:var(--surface-2);border:1px dashed var(--line-2);color:var(--ink-2);font-size:.95em}
+
+/* ---------- nav ---------- */
+.search{width:100%;font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-info{font-size:12px;color:var(--muted);min-height:18px;margin:6px 4px 10px}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:8px;color:var(--ink-2);font-size:14px;font-weight:600;border:0}
+.toc a:hover{background:var(--surface);color:var(--ink)}
+.toc a.active{background:var(--surface);color:var(--accent-ink);box-shadow:var(--shadow)}
+.toc .n{font:600 11px var(--mono);color:var(--muted);min-width:18px}
+.toc-foot{margin-top:18px;padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- sections ---------- */
+section.sec{margin:0 0 48px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-head .num{font:700 13px var(--mono);color:var(--accent);direction:ltr}
+.sec-head h2{font-size:clamp(22px,2.6vw,28px);font-weight:800}
+.sec-intro{color:var(--ink-2);margin:-6px 0 18px}
+h3.sub-h{font-size:18px;font-weight:800;margin:28px 0 12px}
+
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* ---------- card + concept ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow);position:relative}
+.card + .card{margin-top:14px}
+.grid > .card + .card{margin-top:0}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.card h3{font-size:18.5px;font-weight:800}
+.tags{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.src{font:600 11.5px/1 var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:4px 7px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.hy{font:700 11px/1 var(--mono);letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:6px;padding:5px 8px;white-space:nowrap}
+.card.is-hy{border-color:#EBC3CA}
+.card.is-hy::before{content:"";position:absolute;inset-inline-start:-1px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--accent)}
+.def{font-weight:600;color:var(--ink);margin:0 0 8px}
+.plain{color:var(--ink-2);margin:0 0 8px}
+.label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-inline-end:6px}
+html[dir=rtl] .label{letter-spacing:0;font-size:13px}
+.example{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px;margin:10px 0 0;font-size:.95em}
+.card ul,.card ol{margin:6px 0;padding-inline-start:22px}
+.card li{margin:3px 0}
+.formula{display:block;text-align:center;font:600 17px var(--mono);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;margin:10px 0;direction:ltr;overflow-x:auto}
+
+/* ---------- callouts ---------- */
+.callout{border-radius:var(--r-sm);padding:12px 16px;margin:12px 0;font-size:.95em;border:1px solid}
+.callout b:first-child{margin-inline-end:6px}
+.callout.tip{background:var(--good-soft);border-color:#BFE3CF}
+.callout.trap{background:var(--warn-soft);border-color:#F0D9A8}
+.callout.missing{background:var(--bad-soft);border-color:#F3C3CB}
+.callout.outside{background:var(--info-soft);border-color:#C9D7E3}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+th,td{padding:12px 16px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface-2);font-weight:800;font-size:.9em;color:var(--ink)}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:700;color:var(--ink-2);background:var(--surface-2);width:22%}
+.tbl-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl-cap h3{font-size:16.5px;font-weight:800}
+td .yes{color:var(--good);font-weight:700} td .no{color:var(--bad);font-weight:700}
+.pct{font:700 13px var(--mono);direction:ltr;unicode-bidi:isolate}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent)}
+
+/* ---------- concept map ---------- */
+.map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);overflow-x:auto;text-align:center}
+.map .mermaid{direction:ltr}
+.map figcaption{font-size:.9em;color:var(--muted);margin-top:10px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;direction:inherit}
+.flow .node{background:var(--surface-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;font-weight:700;font-size:.92em;max-width:220px}
+.flow .node small{display:block;font-weight:500;color:var(--muted);font-size:.85em}
+.flow .node.key{background:var(--accent-soft);border-color:#EBC3CA;color:var(--accent-ink)}
+.flow .arrow{align-self:center;color:var(--muted);font-weight:700}
+html[dir=rtl] .flow .arrow{transform:scaleX(-1)}
+
+/* ---------- problem card ---------- */
+.problem .rows{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:6px}
+.problem .rows dt{font-weight:800;font-size:.85em;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+html[dir=rtl] .problem .rows dt{letter-spacing:0;font-size:.9em}
+.problem .rows dd{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0 !important;margin:8px 0 0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:34px;margin:8px 0 !important}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/24px var(--mono);text-align:center}
+
+/* ---------- code ---------- */
+pre{margin:12px 0;background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-sm);padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6;direction:ltr;text-align:left;position:relative}
+pre .k{color:#FF8FA3} pre .s{color:#C7E8A5} pre .c{color:#8D8690;font-style:italic} pre .n{color:#FFC780} pre .f{color:#9FD3FF}
+pre[data-lang]::after{content:attr(data-lang);position:absolute;top:8px;right:12px;font:600 10px var(--mono);color:#8D8690;text-transform:uppercase;letter-spacing:.1em}
+table.trace{direction:ltr}
+.trace td,.trace th{font-family:var(--mono);font-size:13px;text-align:left}
+.output{background:#0F0D11;color:#7EE2A8}
+
+/* ---------- self-quiz ---------- */
+.quiz{margin-top:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.quiz-head{padding:12px 18px;font-weight:800;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.quiz details{border-bottom:1px solid var(--line)}
+.quiz details:last-child{border-bottom:0}
+.quiz summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:12px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary::before{content:"?";flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:800 13px/24px var(--mono);text-align:center}
+.quiz details[open] summary::before{content:"✓";background:var(--good-soft);color:var(--good)}
+.quiz .ans{padding:0 18px 16px 54px;color:var(--ink-2)}
+html[dir=rtl] .quiz .ans{padding:0 54px 16px 18px}
+
+/* ---------- flashcards ---------- */
+.fc-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fc-bar .count{margin-inline-start:auto;font:600 13px var(--mono);color:var(--muted)}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fc{perspective:1000px;height:170px;cursor:pointer;border:0;padding:0;background:none;font:inherit;text-align:center}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border:1px solid var(--line);box-shadow:var(--shadow);overflow:auto}
+.fc-front{background:var(--surface);font-weight:800;font-size:1.05em}
+.fc-back{background:var(--ink);color:#fff;transform:rotateY(180deg);font-size:.92em;font-weight:500}
+.fc-face .src{margin-top:10px;background:transparent;border-color:rgba(127,127,127,.35)}
+.fc.known .fc-front{border-color:#BFE3CF;background:var(--good-soft)}
+
+/* ---------- quick sheet ---------- */
+.sheet{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:24px 26px;columns:2 300px;column-gap:32px}
+.sheet h4{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-ink);margin:0 0 6px;break-after:avoid}
+html[dir=rtl] .sheet h4{letter-spacing:0;font-size:15px}
+.sheet .blk{break-inside:avoid;margin-bottom:16px}
+.sheet ul{margin:0;padding-inline-start:18px;font-size:.93em}
+.sheet li{margin:2px 0}
+
+/* ---------- mock exam ---------- */
+.mock-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.mock-head .info{display:flex;gap:8px;flex-wrap:wrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.q-num{font:800 13px var(--mono);color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.q-prompt{font-weight:700;margin:2px 0 6px}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;transition:.12s;background:var(--surface)}
+.opt:hover{border-color:var(--ink-2)}
+.opt input{margin-top:5px;accent-color:var(--ink)}
+.opt.sel{border-color:var(--ink);background:var(--surface-2)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q textarea{width:100%;min-height:110px;font:14px/1.6 var(--font);padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;resize:vertical;margin-top:10px;background:var(--surface-2);color:var(--ink)}
+.q textarea.code{font-family:var(--mono);direction:ltr;text-align:left;min-height:150px}
+.verdict{display:none;margin-top:14px;padding:14px 16px;border-radius:10px;border:1px solid}
+.graded .verdict{display:block}
+.verdict.ok{background:var(--good-soft);border-color:#BFE3CF}
+.verdict.no{background:var(--bad-soft);border-color:#F3C3CB}
+.verdict.self{background:var(--surface-2);border-color:var(--line-2)}
+.verdict h4{font-size:14.5px;font-weight:800;margin-bottom:6px}
+.verdict .why{margin:6px 0}
+.verdict .go{font-weight:700;font-size:.93em}
+.model{margin-top:8px}
+.rubric{margin:8px 0;padding-inline-start:20px}
+.selfmark{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.selfmark .btn{padding:7px 12px;font-size:13px}
+.selfmark .btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.result{display:none;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:24px;margin:18px 0}
+.result.show{display:block}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score .big{font:800 44px/1 var(--font);direction:ltr;unicode-bidi:isolate}
+.score .pctl{font:700 18px var(--mono);color:var(--muted)}
+.pending{font-size:.9em;color:var(--warn);font-weight:600;margin-top:6px}
+
+/* ---------- footer ---------- */
+footer.sig{max-width:1240px;margin:0 auto;padding:24px 28px 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+footer.sig .mono{direction:ltr;unicode-bidi:isolate}
+
+.print-only{display:none}
+mark.hit{background:#FFE58A;color:inherit;border-radius:3px}
+.hidden{display:none !important}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr;gap:0;padding:0 16px 60px}
+  nav.side{position:relative;height:auto;padding:16px 0 0}
+  .toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+  .toc a{white-space:nowrap;background:var(--surface);border:1px solid var(--line)}
+  .toc-foot{display:none}
+  .hero{padding:26px 22px}
+  .card{padding:18px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:14mm 12mm}
+  body{background:#fff;font-size:11pt}
+  .layout{display:block;padding:0;max-width:none}
+  nav.side,.btn,.fc-bar,.selfmark,.mock-actions,.search,.no-print{display:none !important}
+  .card,.q,.tbl-wrap,.map,.hero,.quiz,.mock-head{box-shadow:none;break-inside:avoid}
+  .hero{border:1px solid #999}
+  section.sec{break-before:auto}
+  section.sec.break{break-before:page}
+  h3.sub-h,.sec-head,.quiz-head,.tbl-cap{break-after:avoid}
+  .quiz details>*:not(summary){display:block}
+  .fc{height:auto;break-inside:avoid}
+  .fc-in{transform:none !important}
+  .fc-face{position:relative;backface-visibility:visible;transform:none !important}
+  .fc-back{background:#fff;color:#000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+  .fc-front{border-radius:var(--r) var(--r) 0 0}
+  pre{white-space:pre-wrap;border:1px solid #ccc;background:#f6f6f6;color:#000}
+  pre .k,pre .s,pre .c,pre .n,pre .f{color:#000}
+  .print-only{display:block}
+  .result:not(.show){display:none}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ================= NAV (built automatically from the sections) ================= -->
+<nav class="side" aria-label="Contents">
+  <input class="search" id="search" type="search" placeholder="" aria-label="Search">
+  <div class="search-info" id="search-info"></div>
+  <ol class="toc" id="toc"></ol>
+  <div class="toc-foot">
+    <button class="btn" id="btn-expand" type="button"></button>
+    <button class="btn" id="btn-print" type="button"></button>
+  </div>
+</nav>
+
+<main id="content">
+<header class="hero">
+  <span class="brand">ExamForge · Exam Review</span>
+  <h1>Machine Learning: الفصل الثاني</h1>
+  <p class="sub">التعلّم الموجّه، وتقييم النماذج، و<span class="ltr">Overfitting</span> · مراجعة الامتحان النصفي</p>
+  <div class="meta">
+    <span class="chip">7 مواضيع</span>
+    <span class="chip">6 أسئلة تجريبية</span>
+    <span class="chip">اختيار من متعدد + كتابة كود</span>
+    <span class="chip">Demo · sample data</span>
+  </div>
+  <div class="howto">راجع كل قسم، وحل أسئلة "اختبر نفسك" بآخره، وبعدها قدّم الامتحان التجريبي بدون ما تطّلع على المراجعة. بعد التصحيح، افتح رابط القسم تحت كل إجابة غلط.</div>
+</header>
+
+<section class="sec" id="exam-map" data-title="خريطة الامتحان">
+  <div class="sec-head"><span class="num">01</span><h2>خريطة الامتحان</h2></div>
+  <p class="sec-intro">مبنية على نموذج الامتحان النصفي: أنواع الأسئلة، ووزن كل نوع، ووين تتحضّر إله بهالصفحة.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>نوع السؤال</th><th>من العلامة</th><th>المواضيع اللي إجت</th><th>تحضّر من</th></tr></thead>
+      <tbody>
+        <tr><td>اختيار من متعدد</td><td><span class="pct">40%</span></td><td>أنواع التعلّم، <span class="ltr">Overfitting</span></td><td><a href="#c-supervised">المفاهيم</a> · <a href="#cmp-fit">المقارنة</a></td></tr>
+        <tr><td>صح / خطأ</td><td><span class="pct">20%</span></td><td>تقسيم البيانات</td><td><a href="#c-split">Train / Test split</a></td></tr>
+        <tr><td>كتابة كود</td><td><span class="pct">40%</span></td><td><span class="ltr">Precision / Recall</span></td><td><a href="#code-metrics">مختبر الكود</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="ch-1" data-title="أنواع التعلّم والبيانات">
+  <div class="sec-head"><span class="num">02</span><h2>أنواع التعلّم والبيانات</h2></div>
+  <p class="sec-intro">الأساس اللي بيُبنى عليه باقي الفصل: شو نوع المسألة، وكيف بنقسّم البيانات.</p>
+
+  <article class="card concept is-hy" id="c-supervised">
+    <div class="card-top"><h3>Supervised Learning</h3><div class="tags"><span class="hy">مهم للامتحان</span><span class="src">Lec 2 · s4</span></div></div>
+    <p class="def"><span class="label">التعريف</span>تعلّم من بيانات <span class="ltr">labeled</span>: كل مثال معه الإجابة الصحيحة.</p>
+    <p class="plain"><span class="label">ببساطة</span>النموذج بيشوف أمثلة مع حلولها، وبيتعلّم يتوقّع الحل لأمثلة جديدة.</p>
+    <div class="example"><span class="label">مثال</span>إيميلات معلّم عليها <code>spam</code> / <code>not spam</code> ← النموذج بيصنّف الإيميلات الجديدة.</div>
+    <div class="callout trap"><b>فخ بالامتحان:</b>وجود بيانات كثيرة ما بيعني إنه <span class="ltr">supervised</span>. المهم وجود <span class="ltr">labels</span>.</div>
+  </article>
+
+  <article class="card concept" id="c-unsupervised">
+    <div class="card-top"><h3>Unsupervised Learning</h3><div class="tags"><span class="src">Lec 2 · s6</span></div></div>
+    <p class="def"><span class="label">التعريف</span>تعلّم من بيانات بدون <span class="ltr">labels</span> لاكتشاف أنماط أو مجموعات.</p>
+    <div class="example"><span class="label">مثال</span>تقسيم الزبائن لمجموعات حسب سلوك الشراء (<span class="ltr">clustering</span>).</div>
+  </article>
+
+  <article class="card concept is-hy" id="c-split">
+    <div class="card-top"><h3>Train / Test split</h3><div class="tags"><span class="hy">مهم للامتحان</span><span class="src">Lec 2 · s9</span></div></div>
+    <p class="def"><span class="label">التعريف</span>تقسيم البيانات لجزء للتدريب وجزء منفصل للاختبار، والنموذج ما بيشوف جزء الاختبار أثناء التدريب.</p>
+    <p class="plain"><span class="label">ليش؟</span>حتى نقيس أداء النموذج على بيانات جديدة فعلاً، مش على بيانات حفظها.</p>
+    <div class="callout tip"><b>للحفظ:</b>التقسيم الشائع بالمحاضرة <code>80 / 20</code>.</div>
+  </article>
+
+  <h3 class="sub-h">المقارنة</h3>
+  <div class="tbl-wrap" id="cmp-learning">
+    <div class="tbl-cap"><h3><span class="ltr">Supervised vs Unsupervised</span></h3><span class="src">Lec 2 · s4–7</span></div>
+    <table>
+      <thead><tr><th></th><th>Supervised</th><th>Unsupervised</th></tr></thead>
+      <tbody>
+        <tr><th>البيانات</th><td><span class="ltr">Labeled</span></td><td><span class="ltr">Unlabeled</span></td></tr>
+        <tr><th>الهدف</th><td>توقّع إجابة معروفة النوع</td><td>اكتشاف بنية أو مجموعات</td></tr>
+        <tr><th>أمثلة مهام</th><td><span class="ltr">Classification, Regression</span></td><td><span class="ltr">Clustering</span></td></tr>
+        <tr><th>تقييم مباشر بالدقة؟</th><td><span class="yes">✓</span></td><td><span class="no">✕</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-head"><span>اختبر نفسك</span></div>
+    <details><summary>عندك صور قطط وكلاب بدون أسماء، وبدك تجمّعها لمجموعات. أي نوع تعلّم؟</summary><div class="ans"><span class="ltr">Unsupervised</span>، لأنه ما في <span class="ltr">labels</span>. <a href="#c-unsupervised">← Unsupervised Learning</a></div></details>
+    <details><summary>ليش ما بنقيّم النموذج على بيانات التدريب؟</summary><div class="ans">لأنه ممكن يكون حافظها، فالنتيجة ما بتعكس أداءه على بيانات جديدة. <a href="#c-split">← Train / Test split</a></div></details>
+  </div>
+</section>
+
+<section class="sec" id="ch-2" data-title="Overfitting والتقييم">
+  <div class="sec-head"><span class="num">03</span><h2><span class="ltr">Overfitting</span> وتقييم النماذج</h2></div>
+
+  <figure class="map" id="map-pipeline">
+    <div class="flow">
+      <div class="node">البيانات<small>Dataset</small></div><span class="arrow">→</span>
+      <div class="node">التقسيم<small>Train / Test</small></div><span class="arrow">→</span>
+      <div class="node key">التدريب<small>Fit on train</small></div><span class="arrow">→</span>
+      <div class="node">التقييم<small>Test metrics</small></div>
+    </div>
+    <figcaption>دورة بناء النموذج · <span class="src">Lec 2 · s10</span></figcaption>
+  </figure>
+
+  <h3 class="sub-h">المقارنة</h3>
+  <div class="tbl-wrap" id="cmp-fit">
+    <div class="tbl-cap"><h3><span class="ltr">Overfitting vs Underfitting</span></h3><span class="src">Lec 2 · s12–14</span></div>
+    <table>
+      <thead><tr><th></th><th>Overfitting</th><th>Underfitting</th></tr></thead>
+      <tbody>
+        <tr><th>أداء التدريب</th><td>عالي جداً</td><td>ضعيف</td></tr>
+        <tr><th>أداء الاختبار</th><td>ضعيف</td><td>ضعيف</td></tr>
+        <tr><th>السبب</th><td>نموذج معقّد زيادة، حفظ الضجيج</td><td>نموذج بسيط زيادة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <article class="card problem is-hy" id="p-overfit">
+    <div class="card-top"><h3>مشكلة: النموذج ممتاز بالتدريب وضعيف بالاختبار</h3><div class="tags"><span class="hy">مهم للامتحان</span><span class="src">Lec 2 · s13</span></div></div>
+    <dl class="rows">
+      <dt>متى</dt><dd>دقة التدريب قريبة من 100% ودقة الاختبار أقل بكثير.</dd>
+      <dt>السبب</dt><dd><span class="ltr">Overfitting</span>: النموذج حفظ تفاصيل بيانات التدريب.</dd>
+      <dt>الحل</dt><dd><ol class="steps"><li>بسّط النموذج.</li><li>زيد بيانات التدريب.</li><li>استخدم <span class="ltr">regularization</span>.</li></ol></dd>
+    </dl>
+  </article>
+
+  <article class="card concept" id="c-metrics">
+    <div class="card-top"><h3>Precision و Recall</h3><div class="tags"><span class="src">Lec 2 · s16</span></div></div>
+    <span class="formula">Precision = TP / (TP + FP)</span>
+    <span class="formula">Recall = TP / (TP + FN)</span>
+    <p class="plain"><span class="label">ببساطة</span><span class="ltr">Precision</span>: من اللي قلنا عنهم إيجابي، كم واحد صح؟ <span class="ltr">Recall</span>: من الإيجابيين الحقيقيين، كم واحد لقينا؟</p>
+  </article>
+
+  <article class="card code-lab" id="code-metrics">
+    <div class="card-top"><h3>مختبر الكود: حساب Precision و Recall</h3><div class="tags"><span class="src">Lab 2 · p3</span></div></div>
+    <pre data-lang="python"><span class="k">def</span> <span class="f">metrics</span>(y_true, y_pred):
+    tp = <span class="f">sum</span>(t == <span class="n">1</span> <span class="k">and</span> p == <span class="n">1</span> <span class="k">for</span> t, p <span class="k">in</span> <span class="f">zip</span>(y_true, y_pred))
+    fp = <span class="f">sum</span>(t == <span class="n">0</span> <span class="k">and</span> p == <span class="n">1</span> <span class="k">for</span> t, p <span class="k">in</span> <span class="f">zip</span>(y_true, y_pred))
+    fn = <span class="f">sum</span>(t == <span class="n">1</span> <span class="k">and</span> p == <span class="n">0</span> <span class="k">for</span> t, p <span class="k">in</span> <span class="f">zip</span>(y_true, y_pred))
+    <span class="k">return</span> <span class="f">round</span>(tp / (tp + fp), <span class="n">2</span>), <span class="f">round</span>(tp / (tp + fn), <span class="n">2</span>)
+
+<span class="f">print</span>(metrics([<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">0</span>,<span class="n">1</span>], [<span class="n">1</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">1</span>,<span class="n">1</span>,<span class="n">1</span>]))</pre>
+    <div class="tbl-wrap"><table class="trace"><thead><tr><th>TP</th><th>FP</th><th>FN</th><th>precision</th><th>recall</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>1</td><td>3/4 = 0.75</td><td>3/4 = 0.75</td></tr></tbody></table></div>
+    <pre class="output">(0.75, 0.75)</pre>
+    <div class="callout trap"><b>خطأ شائع:</b>تبديل <code>FP</code> و <code>FN</code> بالمقام. <span class="ltr">Precision</span> مقامها كل التوقعات الإيجابية.</div>
+  </article>
+
+  <div class="callout missing"><b>مش موجود بالمادة:</b>السلايد 17 بيذكر <span class="ltr">F1-score</span> بس ما بيشرح معادلته. راجع الدكتور.</div>
+
+  <div class="quiz">
+    <div class="quiz-head"><span>اختبر نفسك</span></div>
+    <details><summary>نموذج دقته 99% بالتدريب و 60% بالاختبار. شو المشكلة؟</summary><div class="ans"><span class="ltr">Overfitting</span>. <a href="#p-overfit">← المشكلة وحلولها</a></div></details>
+    <details><summary>TP = 8، FP = 2. كم الـ Precision؟</summary><div class="ans"><span class="ltr">8 / (8 + 2) = 0.8</span> <a href="#c-metrics">← Precision و Recall</a></div></details>
+  </div>
+</section>
+
+<section class="sec" id="flashcards" data-title="بطاقات الحفظ">
+  <div class="sec-head"><span class="num">04</span><h2>بطاقات الحفظ</h2></div>
+  <div id="fc-root"></div>
+  <script type="application/json" id="flash-data">
+  [
+    {"front":"Supervised Learning","back":"تعلّم من بيانات فيها <b>labels</b>","source":"Lec 2 · s4"},
+    {"front":"Unsupervised Learning","back":"اكتشاف أنماط من بيانات بدون labels","source":"Lec 2 · s6"},
+    {"front":"Overfitting","back":"ممتاز بالتدريب، ضعيف بالاختبار","source":"Lec 2 · s12"},
+    {"front":"Precision","back":"<code>TP / (TP + FP)</code>","source":"Lec 2 · s16"},
+    {"front":"Recall","back":"<code>TP / (TP + FN)</code>","source":"Lec 2 · s16"},
+    {"front":"Train / Test split","back":"تقسيم البيانات، الشائع 80 / 20","source":"Lec 2 · s9"}
+  ]
+  </script>
+</section>
+
+<section class="sec break" id="quick-sheet" data-title="آخر 10 دقائق">
+  <div class="sec-head"><span class="num">05</span><h2>آخر 10 دقائق</h2></div>
+  <div class="sheet">
+    <div class="blk"><h4>أنواع التعلّم</h4><ul><li><span class="ltr">Supervised</span> = في <span class="ltr">labels</span></li><li><span class="ltr">Unsupervised</span> = بدون <span class="ltr">labels</span></li></ul></div>
+    <div class="blk"><h4>المعادلات</h4><ul><li><code>P = TP/(TP+FP)</code></li><li><code>R = TP/(TP+FN)</code></li></ul></div>
+    <div class="blk"><h4>Overfitting</h4><ul><li>تدريب عالي + اختبار ضعيف</li><li>الحل: بسّط، زيد بيانات، <span class="ltr">regularization</span></li></ul></div>
+    <div class="blk"><h4>فخاخ</h4><ul><li>ما تقيّم على بيانات التدريب</li><li>ما تبدّل FP و FN</li></ul></div>
+  </div>
+</section>
+
+<section class="sec break" id="mock" data-title="الامتحان التجريبي">
+  <div class="sec-head"><span class="num">06</span><h2>الامتحان التجريبي</h2></div>
+  <p class="sec-intro">بنفس نمط النموذج النصفي. حل بدون ما ترجع للمراجعة، وبعدين اضغط "سلّم وصحّح".</p>
+  <div id="mock-root"></div>
+  <script type="application/json" id="mock-data">
+  {
+    "title":"Mock exam","duration":"45 دقيقة",
+    "questions":[
+      {"id":"q1","type":"mcq","topic":"أنواع التعلّم","marks":2,"prompt":"أي مهمة من هدول بتعتبر <span class='ltr'>Unsupervised</span>؟","options":["تصنيف الإيميلات لـ spam","توقّع سعر بيت","تجميع الزبائن حسب سلوكهم","تشخيص صورة أشعة معلّمة"],"answer":2,"explanation":"التجميع ما بيحتاج labels. باقي الخيارات كلها فيها إجابة معروفة مسبقاً.","ref":"c-unsupervised","source":"Lec 2 · s6"},
+      {"id":"q2","type":"tf","topic":"تقسيم البيانات","marks":1,"prompt":"بنقيس أداء النموذج النهائي على بيانات التدريب.","answer":false,"explanation":"بنقيسه على بيانات الاختبار اللي ما شافها النموذج.","ref":"c-split","source":"Lec 2 · s9"},
+      {"id":"q3","type":"mcq","topic":"Overfitting","marks":2,"prompt":"دقة التدريب 98% ودقة الاختبار 61%. شو الأرجح؟","options":["Underfitting","Overfitting","البيانات قليلة الضجيج","النموذج بسيط زيادة"],"answer":1,"explanation":"الفرق الكبير بين التدريب والاختبار علامة Overfitting. الـ Underfitting بيكون ضعيف بالاثنين.","ref":"p-overfit","source":"Lec 2 · s13"},
+      {"id":"q4","type":"multi","topic":"Overfitting","marks":2,"prompt":"أي من هدول بيقلل الـ Overfitting؟","options":["تبسيط النموذج","زيادة بيانات التدريب","زيادة تعقيد النموذج","Regularization"],"answer":[0,1,3],"explanation":"زيادة التعقيد بتزيد المشكلة، والباقي حلول مذكورة بالمحاضرة.","ref":"p-overfit","source":"Lec 2 · s13"},
+      {"id":"q5","type":"mcq","topic":"Precision / Recall","marks":2,"prompt":"TP = 6، FP = 2، FN = 4. كم الـ Recall؟","options":["0.75","0.6","0.5","0.4"],"answer":1,"explanation":"Recall = 6 / (6 + 4) = 0.6. الخيار 0.75 هو الـ Precision، وهو الفخ.","ref":"c-metrics","source":"Lec 2 · s16"},
+      {"id":"q6","type":"code","topic":"Precision / Recall","marks":5,"lang":"python","prompt":"اكتب دالة <code>accuracy(y_true, y_pred)</code> بترجّع نسبة التوقعات الصحيحة.","modelAnswerCode":"def accuracy(y_true, y_pred):\n    correct = sum(t == p for t, p in zip(y_true, y_pred))\n    return correct / len(y_true)","rubric":["المقارنة بين كل زوج عناصر (2)","عدّ الصحيح (1)","القسمة على العدد الكلي (1)","إرجاع القيمة (1)"],"explanation":"نفس نمط دالة metrics بالمختبر.","ref":"code-metrics","source":"Lab 2 · p3"}
+    ]
+  }
+  </script>
+</section>
+
+<section class="sec" id="coverage" data-title="خريطة التغطية">
+  <div class="sec-head"><span class="num">07</span><h2>خريطة التغطية</h2></div>
+  <p class="sec-intro">7 من 7 مواضيع من الملفات مغطاة.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>الموضوع</th><th>المصدر</th><th>القسم</th><th>الامتحان التجريبي</th></tr></thead>
+      <tbody>
+        <tr><td>Supervised Learning</td><td><span class="src">Lec 2 · s4</span></td><td><a href="#c-supervised">أنواع التعلّم</a></td><td>q1</td></tr>
+        <tr><td>Unsupervised Learning</td><td><span class="src">Lec 2 · s6</span></td><td><a href="#c-unsupervised">أنواع التعلّم</a></td><td>q1</td></tr>
+        <tr><td>Train / Test split</td><td><span class="src">Lec 2 · s9</span></td><td><a href="#c-split">أنواع التعلّم</a></td><td>q2</td></tr>
+        <tr><td>Model pipeline</td><td><span class="src">Lec 2 · s10</span></td><td><a href="#map-pipeline">التقييم</a></td><td>—</td></tr>
+        <tr><td>Overfitting / Underfitting</td><td><span class="src">Lec 2 · s12–14</span></td><td><a href="#cmp-fit">التقييم</a></td><td>q3, q4</td></tr>
+        <tr><td>Precision / Recall</td><td><span class="src">Lec 2 · s16</span></td><td><a href="#c-metrics">التقييم</a></td><td>q5</td></tr>
+        <tr><td>Metrics code</td><td><span class="src">Lab 2 · p3</span></td><td><a href="#code-metrics">مختبر الكود</a></td><td>q6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="sig">
+  <span>Demo · sample data · مثال تجريبي وليس من ملفات طالب حقيقية</span>
+  <span class="mono">Built with ExamForge · by Eng.Tala Al Safadi</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var AR = (document.documentElement.lang||"").slice(0,2) === "ar";
+  var T = AR ? {
+    search:"ابحث في المراجعة…", found:"نتيجة", none:"لا نتائج", expand:"افتح كل الإجابات", collapse:"أغلق كل الإجابات", print:"اطبع / PDF",
+    flip:"اضغط للقلب", shuffle:"خلط", showAll:"اقلب الكل", reset:"إعادة", known:"عرفتها", cards:"بطاقة", knownN:"محفوظة",
+    q:"سؤال", marks:"علامة", submit:"سلّم وصحّح", retry:"أعد المحاولة", correct:"إجابة صحيحة", wrong:"إجابة خاطئة",
+    rightAns:"الإجابة الصحيحة:", review:"راجع هذا القسم", model:"الإجابة النموذجية", rubric:"معايير التصحيح",
+    markSelf:"صحّح نفسك بأمانة:", full:"كاملة", half:"نصف", zero:"صفر", pending:"صحّح الأسئلة المكتوبة بنفسك ليكتمل مجموعك.",
+    score:"علامتك", byTopic:"حسب الموضوع", topic:"الموضوع", tf:["صح","خطأ"], multi:"اختر كل ما ينطبق",
+    unanswered:"لم تجب", key:"مفتاح الإجابات", yourAns:"إجابتك", writeHere:"اكتب إجابتك هنا…", duration:"المدة", total:"المجموع"
+  } : {
+    search:"Search the review…", found:"matches", none:"No matches", expand:"Open all answers", collapse:"Close all answers", print:"Print / PDF",
+    flip:"Tap to flip", shuffle:"Shuffle", showAll:"Flip all", reset:"Reset", known:"Got it", cards:"cards", knownN:"known",
+    q:"Question", marks:"marks", submit:"Submit & grade", retry:"Try again", correct:"Correct", wrong:"Not quite",
+    rightAns:"Correct answer:", review:"Review this section", model:"Model answer", rubric:"Marking points",
+    markSelf:"Mark yourself honestly:", full:"Full", half:"Half", zero:"Zero", pending:"Mark your written answers to complete the score.",
+    score:"Your score", byTopic:"By topic", topic:"Topic", tf:["True","False"], multi:"Select all that apply",
+    unanswered:"Not answered", key:"Answer key", yourAns:"Your answer", writeHere:"Write your answer here…", duration:"Duration", total:"Total"
+  };
+
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function readJSON(id){var n=document.getElementById(id);if(!n)return null;try{return JSON.parse(n.textContent)}catch(e){console.error("ExamForge: invalid JSON in #"+id,e);return null}}
+  function titleOf(id){var t=document.getElementById(id);if(!t)return id;var h=t.querySelector("h2,h3");return h?h.textContent.trim():id}
+
+  /* ---------- TOC ---------- */
+  var toc=$("#toc"),secs=$$("main section.sec[id]");
+  secs.forEach(function(s,i){
+    var li=el("li"),a=el("a");a.href="#"+s.id;
+    a.innerHTML='<span class="n">'+String(i+1).padStart(2,"0")+'</span><span>'+esc(s.dataset.title||titleOf(s.id))+'</span>';
+    li.appendChild(a);toc.appendChild(li);
+    var n=s.querySelector(".sec-head .num");if(n)n.textContent=String(i+1).padStart(2,"0");
+  });
+  if("IntersectionObserver" in window){
+    var links=$$("#toc a"),io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-20% 0px -70% 0px"});
+    secs.forEach(function(s){io.observe(s)});
+  }
+
+  /* ---------- search ---------- */
+  var search=$("#search"),info=$("#search-info");search.placeholder=T.search;
+  var items=function(){return $$("main .card, main .tbl-wrap, main .map, main .quiz details, main .sheet .blk")};
+  function clearMarks(){$$("mark.hit").forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()})}
+  function markIn(node,q){
+    var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{acceptNode:function(t){return t.parentNode.closest("script,style,mark")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),list=[],t;
+    while((t=w.nextNode()))list.push(t);
+    list.forEach(function(t){var i=t.data.toLowerCase().indexOf(q);if(i<0)return;var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);var m=el("mark","hit");r.surroundContents(m)});
+  }
+  var st;search.addEventListener("input",function(){clearTimeout(st);st=setTimeout(run,140)});
+  function run(){
+    clearMarks();var q=search.value.trim().toLowerCase();
+    var all=items();
+    if(!q){all.forEach(function(n){n.classList.remove("hidden")});secs.forEach(function(s){s.classList.remove("hidden")});info.textContent="";return}
+    var hits=0;
+    all.forEach(function(n){var ok=n.textContent.toLowerCase().indexOf(q)>-1;n.classList.toggle("hidden",!ok);if(ok){hits++;markIn(n,q);if(n.tagName==="DETAILS")n.open=true}});
+    secs.forEach(function(s){var vis=s.querySelector(".card:not(.hidden),.tbl-wrap:not(.hidden),.map:not(.hidden),details:not(.hidden),.blk:not(.hidden)");s.classList.toggle("hidden",!vis&&s.textContent.toLowerCase().indexOf(q)<0)});
+    info.textContent=hits?hits+" "+T.found:T.none;
+  }
+
+  /* ---------- expand / print ---------- */
+  var bx=$("#btn-expand"),open=false;bx.textContent=T.expand;
+  bx.onclick=function(){open=!open;$$(".quiz details").forEach(function(d){d.open=open});bx.textContent=open?T.collapse:T.expand};
+  var bp=$("#btn-print");bp.textContent=T.print;bp.onclick=function(){window.print()};
+  window.addEventListener("beforeprint",function(){$$(".quiz details").forEach(function(d){d.open=true})});
+
+  /* ---------- flashcards ---------- */
+  var fcData=readJSON("flash-data"),fcRoot=$("#fc-root");
+  if(fcData&&fcRoot){
+    var bar=el("div","fc-bar"),grid=el("div","fc-grid");
+    var bS=el("button","btn",T.shuffle),bA=el("button","btn",T.showAll),bR=el("button","btn ghost",T.reset),cnt=el("span","count");
+    [bS,bA,bR].forEach(function(b){b.type="button";bar.appendChild(b)});bar.appendChild(cnt);
+    var knownSet={};
+    function upd(){cnt.textContent=Object.keys(knownSet).length+" / "+fcData.length+" "+T.knownN}
+    function render(list){
+      grid.innerHTML="";
+      list.forEach(function(c){
+        var i=fcData.indexOf(c),b=el("button","fc"+(knownSet[i]?" known":""));b.type="button";b.setAttribute("aria-label",c.front);
+        b.innerHTML='<div class="fc-in"><div class="fc-face fc-front"><div>'+c.front+'</div></div><div class="fc-face fc-back"><div>'+c.back+'</div>'+(c.source?'<span class="src">'+esc(c.source)+'</span>':'')+'</div></div>';
+        b.onclick=function(){b.classList.toggle("flip");if(b.classList.contains("flip")){knownSet[i]=1;b.classList.add("known");upd()}};
+        grid.appendChild(b);
+      });
+    }
+    bS.onclick=function(){var l=fcData.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}render(l)};
+    var allF=false;bA.onclick=function(){allF=!allF;$$(".fc",grid).forEach(function(f){f.classList.toggle("flip",allF)})};
+    bR.onclick=function(){knownSet={};render(fcData);upd()};
+    fcRoot.appendChild(bar);fcRoot.appendChild(grid);render(fcData);upd();
+  }
+
+  /* ---------- mock exam ---------- */
+  var mock=readJSON("mock-data"),mRoot=$("#mock-root");
+  if(mock&&mRoot&&mock.questions){
+    var Q=mock.questions,total=Q.reduce(function(a,q){return a+(+q.marks||1)},0),graded=false,selfScores={};
+    var head=el("div","mock-head");
+    head.innerHTML='<div class="info"><span class="chip">'+Q.length+' '+(AR?"سؤال":"questions")+'</span><span class="chip">'+T.total+': '+total+' '+T.marks+'</span>'+(mock.duration?'<span class="chip">'+T.duration+': '+esc(mock.duration)+'</span>':'')+'</div>';
+    mRoot.appendChild(head);
+    var form=el("div","mock-body");mRoot.appendChild(form);
+
+    Q.forEach(function(q,qi){
+      var b=el("div","q");b.id="mq-"+q.id;b.dataset.i=qi;
+      var tags='<span class="chip">'+esc(q.topic||"")+'</span><span class="chip">'+(q.marks||1)+' '+T.marks+'</span>';
+      var h='<div class="q-top"><span class="q-num">'+T.q+' '+(qi+1)+'</span><div class="tags">'+tags+'</div></div><div class="q-prompt">'+q.prompt+'</div>';
+      if(q.code)h+='<pre data-lang="'+esc(q.lang||"")+'">'+esc(q.code)+'</pre>';
+      var opts=q.type==="tf"?T.tf:(q.options||[]);
+      if(q.type==="mcq"||q.type==="tf"||q.type==="multi"){
+        if(q.type==="multi")h+='<div class="pending" style="color:var(--muted)">'+T.multi+'</div>';
+        h+='<div class="opts">';
+        opts.forEach(function(o,oi){h+='<label class="opt"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="'+esc(q.id)+'" value="'+oi+'"><span>'+o+'</span></label>'});
+        h+='</div>';
+      } else {
+        h+='<textarea class="'+(q.type==="code"?"code":"")+'" placeholder="'+T.writeHere+'"></textarea>';
+      }
+      h+='<div class="verdict"></div>';
+      b.innerHTML=h;
+      $$(".opt input",b).forEach(function(inp){inp.addEventListener("change",function(){$$(".opt",b).forEach(function(l){l.classList.toggle("sel",l.querySelector("input").checked)})})});
+      form.appendChild(b);
+    });
+
+    var actions=el("div","mock-actions");actions.style.cssText="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px";
+    var bSub=el("button","btn primary",T.submit),bRe=el("button","btn",T.retry);bSub.type=bRe.type="button";bRe.style.display="none";
+    actions.appendChild(bSub);actions.appendChild(bRe);mRoot.appendChild(actions);
+    var res=el("div","result");mRoot.appendChild(res);
+
+    function isAuto(q){return q.type==="mcq"||q.type==="tf"||q.type==="multi"}
+    function correctIdx(q){if(q.type==="tf")return q.answer===true||q.answer===0||q.answer==="true"?[0]:[1];return [].concat(q.answer).map(Number)}
+    function chosen(b){return $$(".opt input",b).filter(function(i){return i.checked}).map(function(i){return +i.value})}
+    function same(a,b){a=a.slice().sort();b=b.slice().sort();return a.length===b.length&&a.every(function(x,i){return x===b[i]})}
+    function goLink(q){return q.ref?'<div class="go"><a href="#'+esc(q.ref)+'">'+(AR?'← ':'→ ')+T.review+': '+esc(titleOf(q.ref))+'</a>'+(q.source?' <span class="src">'+esc(q.source)+'</span>':'')+'</div>':''}
+
+    function grade(){
+      graded=true;var got=0,topic={},pend=0;
+      Q.forEach(function(q,qi){
+        var b=form.children[qi],v=$(".verdict",b),m=+q.marks||1;b.classList.add("graded");
+        topic[q.topic]=topic[q.topic]||{got:0,tot:0};topic[q.topic].tot+=m;
+        $$("input,textarea",b).forEach(function(i){i.disabled=true});
+        if(isAuto(q)){
+          var c=correctIdx(q),ch=chosen(b),ok=same(c,ch),opts=q.type==="tf"?T.tf:q.options;
+          $$(".opt",b).forEach(function(l,oi){if(c.indexOf(oi)>-1)l.classList.add("right");else if(ch.indexOf(oi)>-1)l.classList.add("wrong")});
+          if(ok){got+=m;topic[q.topic].got+=m}
+          v.className="verdict "+(ok?"ok":"no");
+          v.innerHTML='<h4>'+(ok?"✓ "+T.correct:"✕ "+(ch.length?T.wrong:T.unanswered))+'</h4>'+(ok?"":'<div><b>'+T.rightAns+'</b> '+c.map(function(i){return opts[i]}).join(" · ")+'</div>')+'<div class="why">'+(q.explanation||"")+'</div>'+goLink(q);
+        } else {
+          v.className="verdict self";
+          var rub=(q.rubric||[]).map(function(r){return "<li>"+r+"</li>"}).join("");
+          v.innerHTML='<h4>'+T.model+'</h4><div class="model">'+(q.modelAnswerCode?'<pre data-lang="'+esc(q.lang||"")+'">'+esc(q.modelAnswerCode)+'</pre>':'')+(q.modelAnswer||"")+'</div>'+(rub?'<div><b>'+T.rubric+'</b><ul class="rubric">'+rub+'</ul></div>':'')+(q.explanation?'<div class="why">'+q.explanation+'</div>':'')+goLink(q)+
+            '<div class="selfmark"><span style="align-self:center;font-weight:700;font-size:.9em">'+T.markSelf+'</span><button type="button" class="btn" data-f="1">'+T.full+'</button><button type="button" class="btn" data-f=".5">'+T.half+'</button><button type="button" class="btn" data-f="0">'+T.zero+'</button></div>';
+          $$(".selfmark .btn",v).forEach(function(btn){btn.onclick=function(){selfScores[q.id]=+btn.dataset.f*m;$$(".selfmark .btn",v).forEach(function(x){x.classList.toggle("on",x===btn)});summary()}});
+          if(selfScores[q.id]==null)pend++;
+        }
+      });
+      summary();
+      bSub.style.display="none";bRe.style.display="";
+      res.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function summary(){
+      var got=0,pend=0,topic={};
+      Q.forEach(function(q,qi){
+        var m=+q.marks||1,b=form.children[qi];topic[q.topic]=topic[q.topic]||{got:0,tot:0};topic[q.topic].tot+=m;
+        var g=0;if(isAuto(q)){g=same(correctIdx(q),chosen(b))?m:0}else{if(selfScores[q.id]==null)pend++;else g=selfScores[q.id]}
+        got+=g;topic[q.topic].got+=g;
+      });
+      var pct=Math.round(got/total*100),rows="";
+      Object.keys(topic).forEach(function(k){var t=topic[k],p=Math.round(t.got/t.tot*100);rows+='<tr><td>'+esc(k)+'</td><td><span class="pct">'+(+t.got.toFixed(1))+' / '+t.tot+'</span></td><td style="width:40%"><div class="bar"><i style="width:'+p+'%;background:'+(p>=70?"var(--good)":p>=40?"var(--warn)":"var(--bad)")+'"></i></div></td></tr>'});
+      res.innerHTML='<div class="score"><span class="label">'+T.score+'</span><span class="big">'+(+got.toFixed(1))+' / '+total+'</span><span class="pctl">'+pct+'%</span></div>'+(pend?'<div class="pending">'+T.pending+' ('+pend+')</div>':'')+
+        '<h3 class="sub-h" style="margin-top:18px">'+T.byTopic+'</h3><div class="tbl-wrap"><table><thead><tr><th>'+T.topic+'</th><th>'+T.score+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+      res.classList.add("show");
+    }
+
+    function reset(){
+      graded=false;selfScores={};res.classList.remove("show");res.innerHTML="";
+      Q.forEach(function(q,qi){var b=form.children[qi];b.classList.remove("graded");$(".verdict",b).innerHTML="";
+        $$("input,textarea",b).forEach(function(i){i.disabled=false;if(i.type==="radio"||i.type==="checkbox")i.checked=false;else i.value=""});
+        $$(".opt",b).forEach(function(l){l.className="opt"})});
+      bSub.style.display="";bRe.style.display="none";$("#mock").scrollIntoView({behavior:"smooth"});
+    }
+    bSub.onclick=grade;bRe.onclick=reset;
+
+    /* printable answer key */
+    var key=el("div","print-only");key.innerHTML='<h3 class="sub-h">'+T.key+'</h3>';
+    var ol=el("ol");Q.forEach(function(q){var a;if(isAuto(q)){var o=q.type==="tf"?T.tf:q.options;a=correctIdx(q).map(function(i){return o[i]}).join(" · ")}else{a=(q.modelAnswer||"")+(q.modelAnswerCode?"<pre>"+esc(q.modelAnswerCode)+"</pre>":"")}
+      ol.appendChild(el("li",null,a+(q.explanation?'<br><small>'+q.explanation+'</small>':'')))});
+    key.appendChild(ol);mRoot.appendChild(key);
+  }
+
+  /* ---------- mermaid, only when used ---------- */
+  if(document.querySelector(".mermaid")){
+    var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+    s.onload=function(){try{mermaid.initialize({startOnLoad:false,theme:"neutral",fontFamily:"Manrope, IBM Plex Sans Arabic, sans-serif"});mermaid.run({querySelector:".mermaid"})}catch(e){console.warn(e)}};
+    document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
